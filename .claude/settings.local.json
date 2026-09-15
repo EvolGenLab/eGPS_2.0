@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(chmod:*)",
+      "Bash(./build_all_and_deploy.sh)",
+      "Bash(done)",
+      "Bash(tree:*)",
+      "Bash(ls:*)",
+      "Bash(./compile.sh:*)",
+      "Bash(./build_jar_and_move.sh:*)"
+    ]
+  }
+}

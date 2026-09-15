@@ -1,0 +1,13 @@
+META-INF/
+META-INF/MANIFEST.MF
+core/
+core/AminoAcidTables.class
+core/HydrophobicityAlgorithm.class
+core/MolecularWeightAlgorithm.class
+core/PeptidePropertyAlgorithm.class
+core/PeptidePropertyService.class
+core/PropertyResult.class
+core/SequenceNormalizer.class
+module/
+module/PeptidePropertyModuleFace.class
+module/PeptidePropertyModuleLoader.class

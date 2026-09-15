@@ -1,0 +1,12 @@
+C:\Users\yudal\Documents\project\eGPS2\jars\egps2_collections\egps-module-dev-evo\v4_modify_module_toplugin\src\core\AminoAcidTables.java
+C:\Users\yudal\Documents\project\eGPS2\jars\egps2_collections\egps-module-dev-evo\v4_modify_module_toplugin\src\core\HydrophobicityAlgorithm.java
+C:\Users\yudal\Documents\project\eGPS2\jars\egps2_collections\egps-module-dev-evo\v4_modify_module_toplugin\src\core\MolecularWeightAlgorithm.java
+C:\Users\yudal\Documents\project\eGPS2\jars\egps2_collections\egps-module-dev-evo\v4_modify_module_toplugin\src\core\PeptidePropertyAlgorithm.java
+C:\Users\yudal\Documents\project\eGPS2\jars\egps2_collections\egps-module-dev-evo\v4_modify_module_toplugin\src\core\PeptidePropertyService.java
+C:\Users\yudal\Documents\project\eGPS2\jars\egps2_collections\egps-module-dev-evo\v4_modify_module_toplugin\src\core\PropertyResult.java
+C:\Users\yudal\Documents\project\eGPS2\jars\egps2_collections\egps-module-dev-evo\v4_modify_module_toplugin\src\core\SequenceNormalizer.java
+C:\Users\yudal\Documents\project\eGPS2\jars\egps2_collections\egps-module-dev-evo\v4_modify_module_toplugin\src\plugin\PeptidePropertyPluginExecution.java
+C:\Users\yudal\Documents\project\eGPS2\jars\egps2_collections\egps-module-dev-evo\v4_modify_module_toplugin\src\plugin\PeptidePropertyVoicePlugin.java
+C:\Users\yudal\Documents\project\eGPS2\jars\egps2_collections\egps-module-dev-evo\v4_modify_module_toplugin\src\test\AlgorithmUnitTestMain.java
+C:\Users\yudal\Documents\project\eGPS2\jars\egps2_collections\egps-module-dev-evo\v4_modify_module_toplugin\src\test\PluginModuleExecutionTestMain.java
+C:\Users\yudal\Documents\project\eGPS2\jars\egps2_collections\egps-module-dev-evo\v4_modify_module_toplugin\src\test\TestSupport.java

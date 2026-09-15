@@ -1,0 +1,1 @@
+java -classpath "./dependency-egps/*" @eGPS2.args -splash:./laucher.gif -Xms7g -Xmx8g egps2.Launcher4Dev

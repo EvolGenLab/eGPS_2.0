@@ -1,0 +1,9 @@
+/mnt/c/Users/yudal/Documents/project/eGPS2/jars/egps2_collections/egps-module-dev-evo/v2_adjusted_adapted_to_eGPS/src/core/AminoAcidTables.java
+/mnt/c/Users/yudal/Documents/project/eGPS2/jars/egps2_collections/egps-module-dev-evo/v2_adjusted_adapted_to_eGPS/src/core/HydrophobicityAlgorithm.java
+/mnt/c/Users/yudal/Documents/project/eGPS2/jars/egps2_collections/egps-module-dev-evo/v2_adjusted_adapted_to_eGPS/src/core/MolecularWeightAlgorithm.java
+/mnt/c/Users/yudal/Documents/project/eGPS2/jars/egps2_collections/egps-module-dev-evo/v2_adjusted_adapted_to_eGPS/src/core/PeptidePropertyAlgorithm.java
+/mnt/c/Users/yudal/Documents/project/eGPS2/jars/egps2_collections/egps-module-dev-evo/v2_adjusted_adapted_to_eGPS/src/core/PeptidePropertyService.java
+/mnt/c/Users/yudal/Documents/project/eGPS2/jars/egps2_collections/egps-module-dev-evo/v2_adjusted_adapted_to_eGPS/src/core/PropertyResult.java
+/mnt/c/Users/yudal/Documents/project/eGPS2/jars/egps2_collections/egps-module-dev-evo/v2_adjusted_adapted_to_eGPS/src/core/SequenceNormalizer.java
+/mnt/c/Users/yudal/Documents/project/eGPS2/jars/egps2_collections/egps-module-dev-evo/v2_adjusted_adapted_to_eGPS/src/module/PeptidePropertyModuleFace.java
+/mnt/c/Users/yudal/Documents/project/eGPS2/jars/egps2_collections/egps-module-dev-evo/v2_adjusted_adapted_to_eGPS/src/module/PeptidePropertyModuleLoader.java

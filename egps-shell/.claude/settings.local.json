@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(javac:*)",
+      "Bash(find:*)",
+      "Bash(xargs:*)",
+      "Bash(cat:*)",
+      "Bash(ls:*)",
+      "Bash(done)",
+      "Bash(bash src2jar.bash)",
+      "Bash(cd /mnt/c/Users/yudal/Documents/project/eGPS2/jars/egps-main.gui:*)",
+      "Bash(cd /mnt/c/Users/yudal/Documents/project/eGPS2/jars/egps-main.gui ; grep:*)",
+      "Bash(jar:*)",
+      "Bash(java -cp \"./out/production/egps-main.gui:dependency-egps/*\" egps2.frame.features.ModuleDiscoveryTest docs/all_egps2.loading.module.config.txt)",
+      "Bash(grep:*)",
+      "Bash(while read f)",
+      "Bash(do sed -i 's/\\\\r$//' \"$f\")",
+      "Bash(echo:*)",
+      "Bash(testfile=\"/mnt/c/Users/yudal/Documents/project/eGPS2/jars/egps-main.gui/src/config/egps2.loading.module.config.txt\" file \"$testfile\" hexdump -C \"$testfile\")",
+      "Bash(perl -i -pe:*)",
+      "Bash(do perl -i -pe 's/\\\\r\\\\n/\\\\n/g' \"$f\")",
+      "Bash(java -version:*)",
+      "Bash(/home/dell/.local/bin/jdtls:*)",
+      "Bash($JAVA_HOME/bin/java -version)",
+      "Bash(pip3 show:*)",
+      "Bash(pip3 install:*)",
+      "Bash(/home/dell/software/java21/jdk-21.0.6+7-jre/bin/java:*)",
+      "Bash(chmod:*)",
+      "Bash(/home/dell/.local/bin/jdtls-java21:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
