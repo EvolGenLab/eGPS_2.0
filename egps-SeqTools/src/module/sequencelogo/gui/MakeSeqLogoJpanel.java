@@ -2,6 +2,7 @@ package module.sequencelogo.gui;
 
 import java.awt.Color;
 import java.awt.Component;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -46,6 +47,7 @@ import module.sequencelogo.makesequencelogo.CalculateFrequencyOfPerBase;
 import module.sequencelogo.makesequencelogo.MakeSequenceLogoParameter;
 import module.sequencelogo.makesequencelogo.ReadFrequencyFile;
 import module.sequencelogo.makesequencelogo.ReadJustSequencesFile;
+import module.sequencelogo.makesequencelogo.SequenceLogoInputDetector;
 
 /**
  * 
@@ -57,6 +59,8 @@ import module.sequencelogo.makesequencelogo.ReadJustSequencesFile;
 @SuppressWarnings("serial")
 public class MakeSeqLogoJpanel extends JPanel {
 	private static final Logger log = LoggerFactory.getLogger(MakeSeqLogoJpanel.class);
+	// 左右两侧所有下拉框使用同一个可见宽度，避免布局计算造成细微差异。
+	private static final int FORM_COMBO_BOX_WIDTH = 185;
 
 	private MakeSeqLogoController controller;
 	private String selectedOption;
@@ -66,6 +70,8 @@ public class MakeSeqLogoJpanel extends JPanel {
 	private String selectedAbscissaAngle;
 	private String selectedFontSizeString;
 	private String selectedUnits;
+	// 保存 WebLogo 风格的标准方案或 Custom 逐字符配色。
+	private SequenceLogoColorSchemeSelector colorSchemeSelector;
 	private Font globalFont = UnifiedAccessPoint.getLaunchProperty().getDefaultFont();
 	/**
 	 * NFB = numOfseqAndfrequenceOfBasesPerPositionAndBitsOfBasesPerPosition
@@ -225,12 +231,14 @@ public class MakeSeqLogoJpanel extends JPanel {
 		JComboBox<String> logoTypeComboBox = new JComboBox<String>();
 		//logoTypeComboBox.setBackground(Color.WHITE);
 		logoTypeComboBox.setFont(globalFont);
-		logoTypeComboBox.setModel(new DefaultComboBoxModel<String>(new String[] { "", "DNA", "RNA", "Protein" }));
+		logoTypeComboBox.setModel(new DefaultComboBoxModel<String>(new String[] { "Auto", "DNA", "RNA", "Protein" }));
+		setUniformComboBoxWidth(logoTypeComboBox);
 		logoTypeComboBox.setSelectedIndex(0);
 		GridBagConstraints gbc_logoTypeComboBox = new GridBagConstraints();
 		gbc_logoTypeComboBox.gridwidth = 1;
 		gbc_logoTypeComboBox.insets = new Insets(0, 0, 5, 5);
-		gbc_logoTypeComboBox.fill = GridBagConstraints.HORIZONTAL;
+		gbc_logoTypeComboBox.anchor = GridBagConstraints.WEST;
+		gbc_logoTypeComboBox.fill = GridBagConstraints.NONE;
 		gbc_logoTypeComboBox.gridx = 1;
 		gbc_logoTypeComboBox.gridy = 4;
 		add(logoTypeComboBox, gbc_logoTypeComboBox);
@@ -261,12 +269,14 @@ public class MakeSeqLogoJpanel extends JPanel {
 		JComboBox<String> abscissaAngleComboBox = new JComboBox<String>();
 		abscissaAngleComboBox.setFont(globalFont);
 		abscissaAngleComboBox.setModel(new DefaultComboBoxModel<String>(new String[] { "Horizontal", "Vertical" }));
+		setUniformComboBoxWidth(abscissaAngleComboBox);
 		abscissaAngleComboBox.setSelectedIndex(0);
 		//abscissaAngleComboBox.setBackground(Color.WHITE);
 		GridBagConstraints gbc_abscissaAngleComboBox = new GridBagConstraints();
 		gbc_abscissaAngleComboBox.gridwidth = 1;
 		gbc_abscissaAngleComboBox.insets = new Insets(0, 0, 5, 5);
-		gbc_abscissaAngleComboBox.fill = GridBagConstraints.HORIZONTAL;
+		gbc_abscissaAngleComboBox.anchor = GridBagConstraints.WEST;
+		gbc_abscissaAngleComboBox.fill = GridBagConstraints.NONE;
 		gbc_abscissaAngleComboBox.gridx = 5;
 		gbc_abscissaAngleComboBox.gridy = 4;
 		add(abscissaAngleComboBox, gbc_abscissaAngleComboBox);
@@ -296,12 +306,14 @@ public class MakeSeqLogoJpanel extends JPanel {
 		JComboBox<String> unitsComboBox = new JComboBox<String>();
 		//unitsComboBox.setBackground(Color.WHITE);
 		unitsComboBox.setFont(globalFont);
-		unitsComboBox.setModel(new DefaultComboBoxModel<String>(new String[] { "Bits", "Frequency" }));
+		unitsComboBox.setModel(new DefaultComboBoxModel<String>(new String[] { "Bits", "Probability" }));
+		setUniformComboBoxWidth(unitsComboBox);
 		unitsComboBox.setSelectedIndex(0);
 		GridBagConstraints gbc_unitsComboBox = new GridBagConstraints();
 		gbc_unitsComboBox.gridwidth = 1;
 		gbc_unitsComboBox.insets = new Insets(0, 0, 5, 5);
-		gbc_unitsComboBox.fill = GridBagConstraints.HORIZONTAL;
+		gbc_unitsComboBox.anchor = GridBagConstraints.WEST;
+		gbc_unitsComboBox.fill = GridBagConstraints.NONE;
 		gbc_unitsComboBox.gridx = 1;
 		gbc_unitsComboBox.gridy = 5;
 		add(unitsComboBox, gbc_unitsComboBox);
@@ -334,11 +346,13 @@ public class MakeSeqLogoJpanel extends JPanel {
 		logoSizeComboBox.setFont(globalFont);
 		logoSizeComboBox.setModel(
 				new DefaultComboBoxModel<String>(new String[] { "Default", "100", "150", "200", "250", "300", "350", "400" }));
+		setUniformComboBoxWidth(logoSizeComboBox);
 		logoSizeComboBox.setSelectedIndex(0);
 		GridBagConstraints gbc_logoSizeComboBox = new GridBagConstraints();
 		gbc_logoSizeComboBox.gridwidth = 1;
 		gbc_logoSizeComboBox.insets = new Insets(0, 0, 5, 5);
-		gbc_logoSizeComboBox.fill = GridBagConstraints.HORIZONTAL;
+		gbc_logoSizeComboBox.anchor = GridBagConstraints.WEST;
+		gbc_logoSizeComboBox.fill = GridBagConstraints.NONE;
 		gbc_logoSizeComboBox.gridx = 5;
 		gbc_logoSizeComboBox.gridy = 5;
 		add(logoSizeComboBox, gbc_logoSizeComboBox);
@@ -369,12 +383,14 @@ public class MakeSeqLogoJpanel extends JPanel {
 		//importDataTypeComboBox.setBackground(Color.WHITE);
 		importDataTypeComboBox.setFont(globalFont);
 		importDataTypeComboBox
-				.setModel(new DefaultComboBoxModel<String>(new String[] { "", "Sequences", "Fasta", "Frequency" }));
+				.setModel(new DefaultComboBoxModel<String>(new String[] { "Auto", "Sequences", "Fasta", "Frequency" }));
+		setUniformComboBoxWidth(importDataTypeComboBox);
 		importDataTypeComboBox.setSelectedIndex(0);
 		GridBagConstraints gbc_importDataTypeComboBox = new GridBagConstraints();
 		gbc_importDataTypeComboBox.gridwidth = 1;
 		gbc_importDataTypeComboBox.insets = new Insets(0, 0, 5, 5);
-		gbc_importDataTypeComboBox.fill = GridBagConstraints.HORIZONTAL;
+		gbc_importDataTypeComboBox.anchor = GridBagConstraints.WEST;
+		gbc_importDataTypeComboBox.fill = GridBagConstraints.NONE;
 		gbc_importDataTypeComboBox.gridx = 1;
 		gbc_importDataTypeComboBox.gridy = 6;
 		add(importDataTypeComboBox, gbc_importDataTypeComboBox);
@@ -386,12 +402,39 @@ public class MakeSeqLogoJpanel extends JPanel {
 			}
 		});
 
+		// 将 Color scheme 放在右侧第三行，与 Abscissa angle、Logo size 保持同列对齐。
+		JTextField txtColorScheme = new JTextField();
+		txtColorScheme.setBackground(Color.WHITE);
+		txtColorScheme.setBorder(null);
+		txtColorScheme.setEditable(false);
+		txtColorScheme.setFont(globalFont);
+		txtColorScheme.setHorizontalAlignment(SwingConstants.RIGHT);
+		txtColorScheme.setText("Color scheme");
+		GridBagConstraints gbc_txtColorScheme = new GridBagConstraints();
+		gbc_txtColorScheme.gridwidth = 3;
+		gbc_txtColorScheme.insets = new Insets(0, 0, 5, 5);
+		gbc_txtColorScheme.fill = GridBagConstraints.HORIZONTAL;
+		gbc_txtColorScheme.gridx = 2;
+		gbc_txtColorScheme.gridy = 6;
+		add(txtColorScheme, gbc_txtColorScheme);
+
+		// 配色下拉框放在右侧控件列，并继续使用统一宽度；Custom 的 Symbols/Color 在弹窗中编辑。
+		colorSchemeSelector = new SequenceLogoColorSchemeSelector(globalFont);
+		GridBagConstraints gbc_colorSchemeSelector = new GridBagConstraints();
+		gbc_colorSchemeSelector.insets = new Insets(0, 0, 5, 5);
+		gbc_colorSchemeSelector.anchor = GridBagConstraints.WEST;
+		gbc_colorSchemeSelector.fill = GridBagConstraints.NONE;
+		gbc_colorSchemeSelector.gridx = 5;
+		gbc_colorSchemeSelector.gridy = 6;
+		add(colorSchemeSelector, gbc_colorSchemeSelector);
+
 		JButton createSeqLogoButton = new JButton("Create sequence logo");
 		createSeqLogoButton.setFont(globalFont);
 		GridBagConstraints gbc_createSeqLogoButton = new GridBagConstraints();
 		gbc_createSeqLogoButton.gridwidth = 7;
 		gbc_createSeqLogoButton.gridx = 0;
-		gbc_createSeqLogoButton.gridy = 8;
+		// 配色行上移后同步收紧按钮所在行，避免底部残留空白行。
+		gbc_createSeqLogoButton.gridy = 7;
 		add(createSeqLogoButton, gbc_createSeqLogoButton);
 		createSeqLogoButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -400,6 +443,7 @@ public class MakeSeqLogoJpanel extends JPanel {
 				String inputFilename = null;
 				String systemSeparator = System.getProperty("file.separator");
 				if (validateSelections()) {
+					MakeSequenceLogoParameter parameter = setParamter();
 					if (selectedOption.equals("Import file")) {
 						inputFilename = importFileTextField.getText();
 					} else if (selectedOption.equals("Import content")) {
@@ -417,9 +461,9 @@ public class MakeSeqLogoJpanel extends JPanel {
 							}
 						inputFilename = outputFloder + systemSeparator + "textAreaContent.txt";
 					}
-					if (produceInputFile(inputFilename)) {
+					if (produceInputFile(inputFilename, parameter)) {
 						new File(outputFloder + systemSeparator + "textAreaContent.txt").delete();
-						MakeSequenceLogoParameter parameter = setParamter();
+						parameter.setNFB(NFB);
 						controller.loadTab(parameter);
 						Component root = SwingUtilities.getRoot(controller.getMain().getJxTaskPaneContainer());
 						if (root instanceof JDialog) {
@@ -471,12 +515,28 @@ public class MakeSeqLogoJpanel extends JPanel {
 	 * @return boolean
 	 * @date 2024-04-26 05:41:18
 	 */
-	private boolean produceInputFile(String inputFilename) {
+	private boolean produceInputFile(String inputFilename, MakeSequenceLogoParameter parameter) {
 
 		boolean isProduceInputFileSuccessfullly = true;
 		File file = new File(inputFilename);
+		String resolvedInputType = selectedImportFileTypeString;
+		try {
+			// Import data type 和 Sequence type 可分别设为 Auto；任一识别失败都会停止生成并显示原因。
+			if ("Auto".equals(resolvedInputType)) {
+				resolvedInputType = SequenceLogoInputDetector.detectInputType(file);
+			}
+			if (parameter.isAutoSequenceType()) {
+				parameter.setSequenceType(SequenceLogoInputDetector.detectSequenceType(file, resolvedInputType));
+			}
+		} catch (IOException | IllegalArgumentException exception) {
+			log.error("Failed to detect sequence-logo input: {}", file, exception);
+			UIManager.put("OptionPane.messageFont", globalFont);
+			JOptionPane.showMessageDialog(this, exception.getMessage(), "Auto detection failed",
+					JOptionPane.WARNING_MESSAGE);
+			return false;
+		}
 		// System.out.println(inputFilename);
-		if (selectedImportFileTypeString.equals("Fasta")) {
+		if (resolvedInputType.equals("Fasta")) {
 			try {
 				LinkedHashMap<String, String> readFastaDNASequence = null;
 				readFastaDNASequence = FastaReader.readFastaDNASequence(file, true, false);
@@ -494,7 +554,7 @@ public class MakeSeqLogoJpanel extends JPanel {
 				UIManager.put("OptionPane.messageFont", globalFont);
 				JOptionPane.showMessageDialog(null, e.getMessage(), "Error", JOptionPane.PLAIN_MESSAGE);
 			}
-		} else if (selectedImportFileTypeString.equals("Frequency")) {
+		} else if (resolvedInputType.equals("Frequency")) {
 			LinkedHashMap<Integer, LinkedHashMap<Character, Double>> frequenceOfBasesPerPosition = null;
 			try {
 				frequenceOfBasesPerPosition = ReadFrequencyFile.readFrequencyFile(file);
@@ -513,9 +573,10 @@ public class MakeSeqLogoJpanel extends JPanel {
 			}
 			if (isProduceInputFileSuccessfullly) {
 				NFB = CalculateFrequencyOfPerBase
-						.calculateFrequencyAndBitsOfPerBaseUsedFrequencyFile(frequenceOfBasesPerPosition);
+						.calculateFrequencyAndBitsOfPerBaseUsedFrequencyFile(frequenceOfBasesPerPosition,
+								parameter.getSequenceType());
 			}
-		} else if (selectedImportFileTypeString.equals("Sequences")) {
+		} else if (resolvedInputType.equals("Sequences")) {
 			try {
 				LinkedHashMap<String, String> readJustSequencesFile = null;
 				readJustSequencesFile = ReadJustSequencesFile.readJustSequencesFile(file);
@@ -556,11 +617,19 @@ public class MakeSeqLogoJpanel extends JPanel {
 			parameter.setAbscissaAngle(false);
 		}
 		
-		if(selectedLogoTypeString.equals("DNA") || selectedLogoTypeString.equals("RNA")) {
+		if (selectedLogoTypeString.equals("Auto")) {
+			parameter.setAutoSequenceType(true);
+		} else if(selectedLogoTypeString.equals("DNA") || selectedLogoTypeString.equals("RNA")) {
+			parameter.setAutoSequenceType(false);
 			parameter.setSequenceType(0);
 		}else if (selectedLogoTypeString.equals("Protein")) {
+			parameter.setAutoSequenceType(false);
 			parameter.setSequenceType(1);
 		}				
+
+		// 将界面选择复制到参数对象，保证图生成后不受后续界面操作影响。
+		parameter.setColorScheme(colorSchemeSelector.getSelectedScheme());
+		parameter.setCustomColors(colorSchemeSelector.getCustomColors());
 		
 		if (selectedFontSizeString.equals("Default")) {
 			parameter.setIsSeqLogoFontSizeDefault(true);
@@ -570,8 +639,6 @@ public class MakeSeqLogoJpanel extends JPanel {
 			parameter.setSeqLogoFontSize(fontSize);
 		}
 		
-		parameter.setNFB(NFB);
-		
 		double drawingBoardWidth = controller.getMain().getRightJPanel().getWidth();
 		double drawingBoardHeight = controller.getMain().getRightJPanel().getHeight();		
 		parameter.setDrawingBoardWidth(drawingBoardWidth);
@@ -580,5 +647,14 @@ public class MakeSeqLogoJpanel extends JPanel {
 		
 		return parameter;
 	}
+
+	/** 将左右两侧下拉框固定为相同宽度，高度仍由当前 eGPS 外观自动决定。 */
+	private static void setUniformComboBoxWidth(JComboBox<?> comboBox) {
+		Dimension preferredSize = comboBox.getPreferredSize();
+		preferredSize.width = FORM_COMBO_BOX_WIDTH;
+		comboBox.setPreferredSize(preferredSize);
+	}
 	
 }
+
+

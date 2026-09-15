@@ -1,7 +1,6 @@
 package module.sequencelogo.makesequencelogo;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -23,8 +22,6 @@ public class CalculateCoordinate {
 		double seqLogoFontHeight = parameter.getSeqLogoFontHeight();
 		double abscissa = parameter.getInitialAbscissa();
 		double initialOrdinate = parameter.getInitialOrdinate();
-		HashMap<Character, Double> adjustedPositionOfEachLetter = parameter.getAdjustedPositionOfEachLetter();
-		
 		LinkedHashMap<Integer, LinkedHashMap<Character, Double>> bitsOrFrequenceOfBasesPerPosition = new LinkedHashMap<Integer, LinkedHashMap<Character, Double>>();
 		if (seqLogoType) {
 			bitsOrFrequenceOfBasesPerPosition = NFB.getRight();
@@ -40,15 +37,13 @@ public class CalculateCoordinate {
 			double ordinate = initialOrdinate;
 			for (Map.Entry<Character, Double> entry2 : bitsOrFrequenceOfBases.entrySet()) {
 				ArrayList<Double> coordinateOfPerBaseList = new ArrayList<Double>();
-				double adjustedPosition = adjustedPositionOfEachLetter.get(entry2.getKey());
 				double bitsOrFrequence = entry2.getValue();
-				// 对纵坐标进行调整
-				ordinate = ordinate - bitsOrFrequence * adjustedPosition;
+				// 每个字形都会被归一化到这个精确的目标高度区域，因此直接按数据高度逐层堆叠。
+				ordinate = ordinate - bitsOrFrequence * seqLogoFontHeight;
 				coordinateOfPerBaseList.add(abscissa);
 				coordinateOfPerBaseList.add(ordinate);
 				// 第三个元素存需要缩放的比例
 				coordinateOfPerBaseList.add(entry2.getValue());
-				ordinate = ordinate - bitsOrFrequence * seqLogoFontHeight;			
 							
 				coordinateOfPerBase.put(entry2.getKey(), coordinateOfPerBaseList);
 			}
@@ -60,3 +55,5 @@ public class CalculateCoordinate {
 		return coordinateOfBasesList;
 	}
 }
+
+

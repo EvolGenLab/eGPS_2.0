@@ -36,8 +36,10 @@ public class ReadJustSequencesFile {
 
 		int i = 1;
 		while ((line = bufferedReader.readLine()) != null) {
-			if (!line.equals("")) {
-				String upCaseString = line.toUpperCase();
+			// 与自动识别器一致，忽略每行首尾空白，避免检测通过后把空格当作序列字符。
+			String trimmedLine = line.trim();
+			if (!trimmedLine.isEmpty()) {
+				String upCaseString = trimmedLine.toUpperCase();
 				sequences.put("seq" + i, upCaseString);
 				i++;
 			}
@@ -53,3 +55,5 @@ public class ReadJustSequencesFile {
 	}
 
 }
+
+

@@ -29,9 +29,10 @@ import egps2.Authors;
 import egps2.UnifiedAccessPoint;
 import module.sequencelogo.extractMEMEinformation.ProcessMEMEChipOutfile;
 import module.sequencelogo.makesequencelogo.CalculateFrequencyOfPerBase;
-import module.sequencelogo.makesequencelogo.MakeSequenceLogo;
 import module.sequencelogo.makesequencelogo.MakeSequenceLogoParameter;
+import module.sequencelogo.makesequencelogo.ResizableSequenceLogoPanel;
 import module.sequencelogo.makesequencelogo.ReadFrequencyFile;
+import module.sequencelogo.makesequencelogo.SequenceLogoInputDetector;
 
 /**
  * 
@@ -123,11 +124,18 @@ public class MakeSeqLogoController {
 					LinkedHashMap<Integer, LinkedHashMap<Character, Double>> frequenceOfBasesPerPosition = null;
 						try {
 							frequenceOfBasesPerPosition = ReadFrequencyFile.readFrequencyFile(inputOneFile);
-						} catch (IOException e) {
-							log.error("Failed to read frequency file: {}", inputOneFile, e);
-						}
+					} catch (IOException e) {
+						log.error("Failed to read frequency file: {}", inputOneFile, e);
+					}
+					int resolvedSequenceType = initialParameter.getSequenceType();
+					if (initialParameter.isAutoSequenceType()) {
+						// MEME-ChIP 处理结果是频率矩阵，可直接通过表头字母自动判断核酸或蛋白质。
+						resolvedSequenceType = SequenceLogoInputDetector.detectSequenceType(inputOneFile,
+								SequenceLogoInputDetector.TYPE_FREQUENCY);
+					}
 					Triple<Integer, LinkedHashMap<Integer, LinkedHashMap<Character, Double>>, LinkedHashMap<Integer, LinkedHashMap<Character, Double>>> NFB = CalculateFrequencyOfPerBase
-							.calculateFrequencyAndBitsOfPerBaseUsedFrequencyFile(frequenceOfBasesPerPosition);
+							.calculateFrequencyAndBitsOfPerBaseUsedFrequencyFile(frequenceOfBasesPerPosition,
+									resolvedSequenceType);
 					
 					MakeSequenceLogoParameter parameter = new MakeSequenceLogoParameter();
 					parameter.setAbscissaAngle(initialParameter.getAbscissaAngle());
@@ -138,7 +146,11 @@ public class MakeSeqLogoController {
 					parameter.setNFB(NFB);
 					parameter.setSeqLogoFontSize(initialParameter.getSeqLogoFontSize());
 					parameter.setSeqLogoType(initialParameter.getSeqLogoType());
-					parameter.setSequenceType(initialParameter.getSequenceType());
+					parameter.setSequenceType(resolvedSequenceType);
+					parameter.setAutoSequenceType(false);
+					// 每个 MEME motif 都复制同一套配色参数，Custom 映射也按值复制。
+					parameter.setColorScheme(initialParameter.getColorScheme());
+					parameter.setCustomColors(initialParameter.getCustomColors());
 					
 					JPanel panel = loadOnlyOneTab(parameter);
 
@@ -206,10 +218,9 @@ public class MakeSeqLogoController {
 	 */
 	private JPanel loadOnlyOneTab(MakeSequenceLogoParameter parameter) {
 
-		MakeSequenceLogo logo = new MakeSequenceLogo(parameter);
-		logo.setSize(main_makeSeqLogo.getRightJPanel().getSize());
 		savable = true;
-		return logo;
+		// 外层交互面板提供拖动、缩放和控制点；内部 Logo 组件专门负责绘图与导出。
+		return new ResizableSequenceLogoPanel(parameter);
 	}
 
 	/**
@@ -224,6 +235,8 @@ public class MakeSeqLogoController {
 	 */
 	private void saveViewPanelAs(JPanel panel, String outputFilename, String outputFormat) {
 
+		// 批量导出时剥离交互工作区，避免把灰色背景、边框和控制点写入图片。
+		panel = getExportPanel(panel);
 		File file = new File(outputFilename);
 		try {
 			if (outputFormat.equals("pdf")) {
@@ -258,10 +271,28 @@ public class MakeSeqLogoController {
 			JPanel rightPanel = getMain().getRightJPanel();
 			JideTabbedPane tabbedPane = (JideTabbedPane) rightPanel.getComponent(0);
 			JComponent jComponent = (JComponent) tabbedPane.getSelectedComponent();
-			new SaveUtil().saveData(jComponent);
+			new SaveUtil().saveData(getExportComponent(jComponent));
 		} else {
-			new SaveUtil().saveData(getMain().getRightJPanel());
+			new SaveUtil().saveData(getExportComponent(getMain().getRightJPanel()));
 		}
 	}
 
+	/** 获取真正需要导出的 Logo 画布，兼容原有的普通 JPanel。 */
+	private JPanel getExportPanel(JPanel panel) {
+		if (panel instanceof ResizableSequenceLogoPanel) {
+			return ((ResizableSequenceLogoPanel) panel).getLogo();
+		}
+		return panel;
+	}
+
+	/** SaveUtil 使用 JComponent，因此提供对应的导出组件解包方法。 */
+	private JComponent getExportComponent(JComponent component) {
+		if (component instanceof ResizableSequenceLogoPanel) {
+			return ((ResizableSequenceLogoPanel) component).getLogo();
+		}
+		return component;
+	}
+
 }
+
+

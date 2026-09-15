@@ -2,6 +2,7 @@ package module.sequencelogo.gui;
 
 import java.awt.Color;
 import java.awt.Component;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -53,6 +54,8 @@ import module.sequencelogo.makesequencelogo.MakeSequenceLogoParameter;
 @SuppressWarnings("serial")
 public class MakeSeqLogoThroughMEMEChipFilePanel extends JPanel {
 	private static final Logger log = LoggerFactory.getLogger(MakeSeqLogoThroughMEMEChipFilePanel.class);
+	// MEME-ChIP 表单左右两侧的下拉框与普通生成界面保持相同宽度。
+	private static final int FORM_COMBO_BOX_WIDTH = 185;
 
 	private MakeSeqLogoController controller;
 	private Font globalFont = UnifiedAccessPoint.getLaunchProperty().getDefaultFont();
@@ -62,6 +65,8 @@ public class MakeSeqLogoThroughMEMEChipFilePanel extends JPanel {
 	private String selectedAbscissaAngle;
 	private String selectedOutputFormat;
 	private String systemSeparator = System.getProperty("file.separator");
+	// MEME-ChIP 批量生成的所有 Logo 共用同一套 WebLogo 风格配色。
+	private SequenceLogoColorSchemeSelector colorSchemeSelector;
 
 	/**
 	 * Create the panel.
@@ -216,13 +221,15 @@ public class MakeSeqLogoThroughMEMEChipFilePanel extends JPanel {
 
 		JComboBox<String> logoTypeComboBox = new JComboBox<String>();
 		logoTypeComboBox.setFont(globalFont);
-		logoTypeComboBox.setModel(new DefaultComboBoxModel<String>(new String[] { "", "DNA", "RNA", "Protein" }));
+		logoTypeComboBox.setModel(new DefaultComboBoxModel<String>(new String[] { "Auto", "DNA", "RNA", "Protein" }));
+		setUniformComboBoxWidth(logoTypeComboBox);
 		logoTypeComboBox.setSelectedIndex(0);
 		// logoTypeComboBox.setBackground(Color.WHITE);
 		GridBagConstraints gbc_logoTypeComboBox = new GridBagConstraints();
 		gbc_logoTypeComboBox.gridwidth = 1;
 		gbc_logoTypeComboBox.insets = new Insets(0, 0, 5, 5);
-		gbc_logoTypeComboBox.fill = GridBagConstraints.HORIZONTAL;
+		gbc_logoTypeComboBox.anchor = GridBagConstraints.WEST;
+		gbc_logoTypeComboBox.fill = GridBagConstraints.NONE;
 		gbc_logoTypeComboBox.gridx = 1;
 		gbc_logoTypeComboBox.gridy = 4;
 		add(logoTypeComboBox, gbc_logoTypeComboBox);
@@ -254,11 +261,13 @@ public class MakeSeqLogoThroughMEMEChipFilePanel extends JPanel {
 		// abscissaAngleComboBox.setBackground(Color.WHITE);
 		abscissaAngleComboBox.setFont(globalFont);
 		abscissaAngleComboBox.setModel(new DefaultComboBoxModel<String>(new String[] { "Horizontal", "Vertical" }));
+		setUniformComboBoxWidth(abscissaAngleComboBox);
 		abscissaAngleComboBox.setSelectedIndex(0);
 		GridBagConstraints gbc_abscissaAngleComboBox_2 = new GridBagConstraints();
 		gbc_abscissaAngleComboBox_2.gridwidth = 1;
 		gbc_abscissaAngleComboBox_2.insets = new Insets(0, 0, 5, 5);
-		gbc_abscissaAngleComboBox_2.fill = GridBagConstraints.HORIZONTAL;
+		gbc_abscissaAngleComboBox_2.anchor = GridBagConstraints.WEST;
+		gbc_abscissaAngleComboBox_2.fill = GridBagConstraints.NONE;
 		gbc_abscissaAngleComboBox_2.gridx = 5;
 		gbc_abscissaAngleComboBox_2.gridy = 4;
 		add(abscissaAngleComboBox, gbc_abscissaAngleComboBox_2);
@@ -288,12 +297,14 @@ public class MakeSeqLogoThroughMEMEChipFilePanel extends JPanel {
 		JComboBox<String> unitsComboBox = new JComboBox<String>();
 		// unitsComboBox.setBackground(Color.WHITE);
 		unitsComboBox.setFont(globalFont);
-		unitsComboBox.setModel(new DefaultComboBoxModel<String>(new String[] { "Bits", "Frequency" }));
+		unitsComboBox.setModel(new DefaultComboBoxModel<String>(new String[] { "Bits", "Probability" }));
+		setUniformComboBoxWidth(unitsComboBox);
 		unitsComboBox.setSelectedIndex(0);
 		GridBagConstraints gbc_unitsComboBox = new GridBagConstraints();
 		gbc_unitsComboBox.gridwidth = 1;
 		gbc_unitsComboBox.insets = new Insets(0, 0, 5, 5);
-		gbc_unitsComboBox.fill = GridBagConstraints.HORIZONTAL;
+		gbc_unitsComboBox.anchor = GridBagConstraints.WEST;
+		gbc_unitsComboBox.fill = GridBagConstraints.NONE;
 		gbc_unitsComboBox.gridx = 1;
 		gbc_unitsComboBox.gridy = 5;
 		add(unitsComboBox, gbc_unitsComboBox);
@@ -326,6 +337,7 @@ public class MakeSeqLogoThroughMEMEChipFilePanel extends JPanel {
 		outputFormatComboBox.setFont(globalFont);
 		outputFormatComboBox.setModel(
 				new DefaultComboBoxModel<String>(new String[] { "JPEG (*.jpg)", "PNG (*.png)", "PDF (*.pdf)", }));
+		setUniformComboBoxWidth(outputFormatComboBox);
 		/**
 		 * svg,eps,pptx还有些问题所以就先不加了
 		 */
@@ -336,7 +348,8 @@ public class MakeSeqLogoThroughMEMEChipFilePanel extends JPanel {
 		GridBagConstraints gbc_outputFormatComboBox = new GridBagConstraints();
 		gbc_outputFormatComboBox.gridwidth = 1;
 		gbc_outputFormatComboBox.insets = new Insets(0, 0, 5, 5);
-		gbc_outputFormatComboBox.fill = GridBagConstraints.HORIZONTAL;
+		gbc_outputFormatComboBox.anchor = GridBagConstraints.WEST;
+		gbc_outputFormatComboBox.fill = GridBagConstraints.NONE;
 		gbc_outputFormatComboBox.gridx = 5;
 		gbc_outputFormatComboBox.gridy = 5;
 		add(outputFormatComboBox, gbc_outputFormatComboBox);
@@ -347,6 +360,31 @@ public class MakeSeqLogoThroughMEMEChipFilePanel extends JPanel {
 				selectedOutputFormat = (String) outputFormatComboBox.getSelectedItem();
 			}
 		});
+
+		// 标签使用与 Units、Output folder 相同的样式和列位置。
+		JTextField txtColorScheme = new JTextField();
+		txtColorScheme.setBorder(null);
+		txtColorScheme.setBackground(Color.WHITE);
+		txtColorScheme.setEditable(false);
+		txtColorScheme.setFont(globalFont);
+		txtColorScheme.setHorizontalAlignment(SwingConstants.RIGHT);
+		txtColorScheme.setText("Color scheme");
+		GridBagConstraints gbc_txtColorScheme = new GridBagConstraints();
+		gbc_txtColorScheme.insets = new Insets(0, 0, 5, 5);
+		gbc_txtColorScheme.fill = GridBagConstraints.HORIZONTAL;
+		gbc_txtColorScheme.gridx = 0;
+		gbc_txtColorScheme.gridy = 6;
+		add(txtColorScheme, gbc_txtColorScheme);
+
+		// 使用第 6 行放置配色选择器，不改变第 7 行原有的输出目录设置。
+		colorSchemeSelector = new SequenceLogoColorSchemeSelector(globalFont);
+		GridBagConstraints gbc_colorSchemeSelector = new GridBagConstraints();
+		gbc_colorSchemeSelector.insets = new Insets(0, 0, 5, 5);
+		gbc_colorSchemeSelector.anchor = GridBagConstraints.WEST;
+		gbc_colorSchemeSelector.fill = GridBagConstraints.NONE;
+		gbc_colorSchemeSelector.gridx = 1;
+		gbc_colorSchemeSelector.gridy = 6;
+		add(colorSchemeSelector, gbc_colorSchemeSelector);
 
 		JTextField txtOutputFolder = new JTextField();
 		txtOutputFolder.setBorder(null);
@@ -558,11 +596,18 @@ public class MakeSeqLogoThroughMEMEChipFilePanel extends JPanel {
 			parameter.setAbscissaAngle(false);
 		}
 
-		if (selectedLogoTypeString.equals("DNA") || selectedLogoTypeString.equals("RNA")) {
+		if (selectedLogoTypeString.equals("Auto")) {
+			parameter.setAutoSequenceType(true);
+		} else if (selectedLogoTypeString.equals("DNA") || selectedLogoTypeString.equals("RNA")) {
+			parameter.setAutoSequenceType(false);
 			parameter.setSequenceType(0);
 		} else if (selectedLogoTypeString.equals("Protein")) {
+			parameter.setAutoSequenceType(false);
 			parameter.setSequenceType(1);
 		}
+
+		parameter.setColorScheme(colorSchemeSelector.getSelectedScheme());
+		parameter.setCustomColors(colorSchemeSelector.getCustomColors());
 
 		// 因为通过MEMEChip生成sequence logo时不止生成一个，所以只能是默认
 		parameter.setIsSeqLogoFontSizeDefault(true);
@@ -574,6 +619,13 @@ public class MakeSeqLogoThroughMEMEChipFilePanel extends JPanel {
 		parameter.setInitialCoordinate();
 
 		return parameter;
+	}
+
+	/** 将普通模式和 MEME-ChIP 模式的下拉框统一为同一可见宽度。 */
+	private static void setUniformComboBoxWidth(JComboBox<?> comboBox) {
+		Dimension preferredSize = comboBox.getPreferredSize();
+		preferredSize.width = FORM_COMBO_BOX_WIDTH;
+		comboBox.setPreferredSize(preferredSize);
 	}
 
 	/**
@@ -600,3 +652,5 @@ public class MakeSeqLogoThroughMEMEChipFilePanel extends JPanel {
 	}
 
 }
+
+

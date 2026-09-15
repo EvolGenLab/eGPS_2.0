@@ -70,22 +70,18 @@ public class CalculateFrequencyOfPerBase {
             	counts.put(aminoAcid, counts.getOrDefault(aminoAcid, 0) + 1);
             }
             Map<Character, Double> frequencies = new LinkedHashMap<>();
-            LinkedHashMap<Character, Double> sortedFrequencises =new LinkedHashMap<>();
+            LinkedHashMap<Character, Double> sortedFrequencises;
             double bits = 0;
             for (char aminoAcid : counts.keySet()) {
             	double frequency = (double) counts.get(aminoAcid) / numOfSeq;
                 frequencies.put(aminoAcid, frequency);
-                sortedFrequencises = sortedHashMap(frequencies);              
                 bits += frequency * (Math.log(frequency) / Math.log(2));               
             }
+            sortedFrequencises = sortedHashMap(frequencies);
             
             
-            double Rsequence;
-            if (numOfSeq <= 10) {
-            	Rsequence=(Math.log(sequenceType) / Math.log(2))-(-bits+CalculateBits.calculateCorrectionFactor(sequenceType, numOfSeq));
-            }else {
-            	Rsequence=(Math.log(sequenceType) / Math.log(2))-(-bits);
-			}
+            double Rsequence = (Math.log(sequenceType) / Math.log(2))
+					- (-bits + CalculateBits.calculateCorrectionFactor(sequenceType, numOfSeq));
             
             Map<Character, Double> bitsOfBases = new LinkedHashMap<Character, Double>();
             LinkedHashMap<Character, Double> sortedBitsOfBases = new LinkedHashMap<>();
@@ -111,7 +107,7 @@ public class CalculateFrequencyOfPerBase {
 	 * @return
 	 */
 	public static Triple<Integer, LinkedHashMap<Integer, LinkedHashMap<Character, Double>>, LinkedHashMap<Integer, LinkedHashMap<Character, Double>>> calculateFrequencyAndBitsOfPerBaseUsedFrequencyFile(
-			LinkedHashMap<Integer, LinkedHashMap<Character, Double>> frequenceOfBasesPerPosition) {
+			LinkedHashMap<Integer, LinkedHashMap<Character, Double>> frequenceOfBasesPerPosition, int seqType) {
 
 		int seqlength = frequenceOfBasesPerPosition.size();
 		LinkedHashMap<Integer, LinkedHashMap<Character, Double>> sortedFrequenceOfBasesPerPosition = new LinkedHashMap<Integer, LinkedHashMap<Character, Double>>();
@@ -127,10 +123,12 @@ public class CalculateFrequencyOfPerBase {
 				frequenceOfBasesInArray.add(entry2.getValue());
 			}
 
-			double Rsequence = CalculateBits.calculateAmountOfInformationPresentAtPerPosition(frequenceOfBasesInArray);
+			double Rsequence = CalculateBits.calculateAmountOfInformationPresentAtPerPosition(
+					frequenceOfBasesInArray, seqType);
+			double maximumInformation = seqType == 0 ? CalculateBits.log(4, 2) : CalculateBits.log(20, 2);
 
 			for (Entry<Character, Double> entry2 : frequenceOfBases.entrySet()) {
-				bitsOfBases.put(entry2.getKey(), entry2.getValue() * Rsequence);
+				bitsOfBases.put(entry2.getKey(), entry2.getValue() * Rsequence / maximumInformation * 2.0);
 			}
 
 			LinkedHashMap<Character, Double> sortedFrequenceOfBases = sortedHashMap(frequenceOfBases);
@@ -191,3 +189,5 @@ public class CalculateFrequencyOfPerBase {
 	}
 
 }
+
+

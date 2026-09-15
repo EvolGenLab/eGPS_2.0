@@ -37,10 +37,11 @@ public class ReadFrequencyFile {
 		LinkedHashMap<Integer, LinkedHashMap<Character, Double>> frequenceOfBasesPerPosition = new LinkedHashMap<Integer, LinkedHashMap<Character, Double>>();
 
 		line = bufferedReader.readLine();
-		String[] bases = line.split("\t");
+		// 与自动识别器保持一致，同时支持制表符或连续空格分隔的频率矩阵。
+		String[] bases = line.trim().split("\\s+");
 		while ((line = bufferedReader.readLine()) != null) {
 			if (!line.equals("")) {
-				String[] spliter = line.split("\t");
+				String[] spliter = line.trim().split("\\s+");
 				LinkedHashMap<Character, Double> frequenceOfBases = new LinkedHashMap<Character, Double>();
 				for (int i = 1; i < spliter.length; i++) {
 					frequenceOfBases.put(Character.valueOf(bases[i].charAt(0)), Double.parseDouble(spliter[i]));
@@ -60,3 +61,5 @@ public class ReadFrequencyFile {
 	}
 	
 }
+
+

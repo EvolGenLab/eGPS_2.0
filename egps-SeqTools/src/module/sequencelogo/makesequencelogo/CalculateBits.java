@@ -20,12 +20,17 @@ public class CalculateBits {
 
 	//计算每个位置的Rsequence(l)
 	 public static double calculateAmountOfInformationPresentAtPerPosition(
-			ArrayList<Double> frequenceOfBasesPerPosition) {
+			ArrayList<Double> frequenceOfBasesPerPosition, int seqType) {
 
-		return (2.0 - (-(frequenceOfBasesPerPosition.get(0) * log(frequenceOfBasesPerPosition.get(0), 2)
-				+ frequenceOfBasesPerPosition.get(1) * log(frequenceOfBasesPerPosition.get(1), 2)
-				+ frequenceOfBasesPerPosition.get(2) * log(frequenceOfBasesPerPosition.get(2), 2)
-				+ frequenceOfBasesPerPosition.get(3) * log(frequenceOfBasesPerPosition.get(3), 2))));
+		double entropy = 0.0;
+		for (double frequency : frequenceOfBasesPerPosition) {
+			if (frequency > 0) {
+				entropy += frequency * log(frequency, 2);
+			}
+		}
+
+		int alphabetSize = seqType == 0 ? 4 : 20;
+		return log(alphabetSize, 2) + entropy;
 	}
 
 	//计算校正因子e(n),当样本数过少时使用
@@ -33,3 +38,5 @@ public class CalculateBits {
 		return ((s - 1) / (Math.log(2) * 2 * n));
 	}
 }
+
+

@@ -1,27 +1,34 @@
 package module.sequencelogo.makesequencelogo;
 
+import java.awt.Color;
 import java.awt.Font;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.Map;
 
 import org.apache.commons.lang3.tuple.Triple;
 
 public class MakeSequenceLogoParameter {
+	// Logo 字母统一使用 Lucida Console：保持等宽，同时让 Q 的尾部比 Consolas 更短、更规整。
+	public static final String SEQUENCE_LOGO_FONT_FAMILY = "Lucida Console";
 
 	// 当通过MEMEChipOut生成sequence logo图时最多展示的图的数量
 	public int numOfLabelsDisplayed4MEMEChipOut = 5;
 	// 坐标轴刻度线的长度
 	protected int tickLength = 20;
-	// sequence logo字体的类型（除Q以外）
+	// sequence logo字体的类型
 	protected Font seqLogoFontType;
-	// sequence logo中Q的字体的类型，因为Q比较特殊，所以单独设置了一种字体
-	protected Font seqLogoFontTypeOfQ;
+	// WebLogo 兼容的标准配色方案，默认由序列类型自动选择。
+	protected SequenceLogoColorScheme colorScheme = SequenceLogoColorScheme.AUTO;
+	// Custom 方案下逐字符保存用户选择的颜色。
+	protected final LinkedHashMap<Character, Color> customColors = new LinkedHashMap<>();
 	// numOfseqAndfrequenceOfBasesPerPositionAndBitsOfBasesPerPosition = NFB;
 	protected Triple<Integer, LinkedHashMap<Integer, LinkedHashMap<Character, Double>>, LinkedHashMap<Integer, LinkedHashMap<Character, Double>>> NFB;
 	// True:类型为bits;Flase:类型为频率图
 	protected boolean seqLogoType;
 	// 0代表是DNA或者RNA序列，1代表是蛋白质序列
 	protected int sequenceType;
+	// 用户是否要求根据输入内容自动识别序列类型。
+	protected boolean autoSequenceType;
 	// True:代表横坐标的角度是竖直的；False:代表横坐标的角度是水平的
 	protected boolean abscissaAngle;
 	// 选择sequence logo的字体大小时是否选择了默认字体
@@ -42,10 +49,6 @@ public class MakeSequenceLogoParameter {
 	protected double initialAbscissa;
 	// 初始纵坐标
 	protected double initialOrdinate;
-	// 每一个字母需要调整的位置，例如‘G’，如果绘制的坐标是（0，0），
-	//但实际上‘G’的下边界会超出一小部分（y坐标为2），所以需要把这超出的一小部分
-	//消除，实际绘制‘G’的时候坐标设置为（0，-2）就会消除这个影响
-	protected HashMap<Character, Double> adjustedPositionOfEachLetter;
 
 	public void setNFB(
 			Triple<Integer, LinkedHashMap<Integer, LinkedHashMap<Character, Double>>, LinkedHashMap<Integer, LinkedHashMap<Character, Double>>> NFB) {
@@ -58,6 +61,24 @@ public class MakeSequenceLogoParameter {
 
 	public void setSequenceType(int sequenceType) {
 		this.sequenceType = sequenceType;
+	}
+
+	public void setAutoSequenceType(boolean autoSequenceType) {
+		this.autoSequenceType = autoSequenceType;
+	}
+
+	public void setColorScheme(SequenceLogoColorScheme colorScheme) {
+		this.colorScheme = colorScheme == null ? SequenceLogoColorScheme.AUTO : colorScheme;
+	}
+
+	/** 复制自定义颜色，避免 GUI 修改映射后影响已经生成的图。 */
+	public void setCustomColors(Map<Character, Color> colors) {
+		customColors.clear();
+		if (colors != null) {
+			for (Map.Entry<Character, Color> entry : colors.entrySet()) {
+				customColors.put(Character.toUpperCase(entry.getKey()), entry.getValue());
+			}
+		}
 	}
 
 	public void setAbscissaAngle(boolean abscissaAngle) {
@@ -89,12 +110,7 @@ public class MakeSequenceLogoParameter {
 	}
 
 	public void setSeqLogoFontType() {
-		this.seqLogoFontType = new Font("Consolas", Font.BOLD, seqLogoFontSize);
-	}
-
-	public void setSeqLogoFontTypeOfQ() {
-		//this.seqLogoFontTypeOfQ = new Font("Source Code Pro", Font.BOLD, seqLogoFontSize);
-		this.seqLogoFontTypeOfQ = new Font("Consolas", Font.BOLD, seqLogoFontSize);
+		this.seqLogoFontType = new Font(SEQUENCE_LOGO_FONT_FAMILY, Font.BOLD, seqLogoFontSize);
 	}
 
 	public void setCoordinateAxisFontType(Font coordinateAxisFontType) {
@@ -107,10 +123,6 @@ public class MakeSequenceLogoParameter {
 		this.initialOrdinate = drawingBoardHeight - 200;
 	}
 	
-	public void setAdjustedPositionOfEachLetter(HashMap<Character, Double> adjustedPositionOfEachLetter) {
-		this.adjustedPositionOfEachLetter = adjustedPositionOfEachLetter;
-	}
-	
 	public Triple<Integer, LinkedHashMap<Integer, LinkedHashMap<Character, Double>>, LinkedHashMap<Integer, LinkedHashMap<Character, Double>>> getNFB() {
 		return NFB;
 	}
@@ -121,6 +133,23 @@ public class MakeSequenceLogoParameter {
 
 	public int getSequenceType() {
 		return sequenceType;
+	}
+
+	public boolean isAutoSequenceType() {
+		return autoSequenceType;
+	}
+
+	public SequenceLogoColorScheme getColorScheme() {
+		return colorScheme;
+	}
+
+	public LinkedHashMap<Character, Color> getCustomColors() {
+		return new LinkedHashMap<>(customColors);
+	}
+
+	/** 绘制层只调用该方法取色，从而避免在 DNA 和蛋白质绘制代码中重复配色判断。 */
+	public Color getSymbolColor(char symbol) {
+		return colorScheme.getColor(symbol, sequenceType, customColors);
 	}
 
 	public boolean getAbscissaAngle() {
@@ -155,10 +184,6 @@ public class MakeSequenceLogoParameter {
 		return seqLogoFontType;
 	}
 
-	public Font getSeqLogoFontTypeOfQ() {
-		return seqLogoFontTypeOfQ;
-	}
-
 	public Font getCoordinateAxisFontType() {
 		return coordinateAxisFontType;
 	}
@@ -171,7 +196,6 @@ public class MakeSequenceLogoParameter {
 		return initialOrdinate;
 	}
 	
-	public HashMap<Character, Double> getAdjustedPositionOfEachLetter() {
-		return adjustedPositionOfEachLetter;
-	}
 }
+
+
