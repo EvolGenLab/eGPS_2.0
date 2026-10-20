@@ -7,6 +7,7 @@ import java.awt.GraphicsEnvironment;
 import javax.swing.BoxLayout;
 import javax.swing.JPanel;
 
+import egps2.UnifiedAccessPoint;
 import egps2.panels.FontAppearancePanel;
 
 @SuppressWarnings("serial")
@@ -29,13 +30,19 @@ public class ComponentFontPanel extends JPanel {
 		String[] availableFamilyList = GraphicsEnvironment.getLocalGraphicsEnvironment()
 				.getAvailableFontFamilyNames();
 
-		labelFontPanel = new FontAppearancePanel("Label font", availableFamilyList, labelFont);
+		labelFontPanel = new FontAppearancePanel("Label font",
+				UnifiedAccessPoint.getResourceString("Pref.font.description.component.label"), availableFamilyList,
+				labelFont);
 		rightContentPanel.add(labelFontPanel);
 
-		buttonFontPanel = new FontAppearancePanel("Button font", availableFamilyList, buttonFont);
+		buttonFontPanel = new FontAppearancePanel("Button font",
+				UnifiedAccessPoint.getResourceString("Pref.font.description.component.button"), availableFamilyList,
+				buttonFont);
 		rightContentPanel.add(buttonFontPanel);
 
-		checkBoxFontPanel = new FontAppearancePanel("CheckBox / RadioButton font", availableFamilyList, checkBoxFont);
+		checkBoxFontPanel = new FontAppearancePanel("CheckBox / RadioButton font",
+				UnifiedAccessPoint.getResourceString("Pref.font.description.component.checkbox"), availableFamilyList,
+				checkBoxFont);
 		rightContentPanel.add(checkBoxFontPanel);
 
 		setLayout(new BorderLayout());

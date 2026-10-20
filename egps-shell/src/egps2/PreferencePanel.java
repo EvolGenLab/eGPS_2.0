@@ -1,9 +1,13 @@
 package egps2;
 
 import java.awt.BorderLayout;
+import java.awt.Component;
+import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -17,11 +21,13 @@ import javax.swing.tree.TreeSelectionModel;
 
 import org.jdesktop.swingx.JXTree;
 
+import egps2.panels.FontAppearancePanel;
 import egps2.panels.SubTextPanelNode;
 import egps2.panels.pref.ComponentFontPanel;
 import egps2.panels.pref.DataDisplayFontPanel;
 import egps2.panels.pref.DialogFontPanel;
 import egps2.panels.pref.ExternalProgramSettingJPanel;
+import egps2.panels.pref.GlobalFontFamilyPanel;
 import egps2.panels.pref.HtmlDocumentPanel;
 import egps2.panels.pref.IconSizePrefJPanel;
 import egps2.panels.pref.InputFontPanel;
@@ -59,6 +65,8 @@ public class PreferencePanel extends JPanel implements TreeSelectionListener {
 	private JScrollPane rightJScrollPane;
 
 	private LaunchProperty launchProperty;
+	private final List<FontAppearancePanel> appearanceFontPanels = new ArrayList<>();
+	private GlobalFontFamilyPanel globalFontFamilyPanel;
 
 	public PreferencePanel(LaunchProperty launchProperty) {
 		super(new BorderLayout());
@@ -164,9 +172,10 @@ public class PreferencePanel extends JPanel implements TreeSelectionListener {
 			top.add(category);
 
 			{
-				SubTextPanelNode subTextPanelNode = new SubTextPanelNode("Module title font", "Module text font",
+				SubTextPanelNode subTextPanelNode = new SubTextPanelNode("Module title font",
+						UnifiedAccessPoint.getResourceString("Pref.font.description.module.title"), "Module text font",
+						UnifiedAccessPoint.getResourceString("Pref.font.description.module.text"),
 						launchProperty.getDefaultTitleFont(), launchProperty.getDefaultFont());
-
 				subTextPanelNode.setTitle(moduleFontName);
 				DefaultMutableTreeNode lafSetting = new DefaultMutableTreeNode(subTextPanelNode, false);
 				category.add(lafSetting);
@@ -174,16 +183,18 @@ public class PreferencePanel extends JPanel implements TreeSelectionListener {
 			}
 			{
 				SubTextPanelNode subTextPanelNode = new SubTextPanelNode("First level menu font",
-						"Second level menu font", launchProperty.getMenuFistLevelFont(), launchProperty.getMenuSecondLevelFont());
-
+						UnifiedAccessPoint.getResourceString("Pref.font.description.menu.first"), "Second level menu font",
+						UnifiedAccessPoint.getResourceString("Pref.font.description.menu.second"),
+						launchProperty.getMenuFistLevelFont(), launchProperty.getMenuSecondLevelFont());
 				subTextPanelNode.setTitle(menuFontName);
 				DefaultMutableTreeNode lafSetting = new DefaultMutableTreeNode(subTextPanelNode, false);
 				category.add(lafSetting);
 			}
 			{
-				SubTextPanelNode subTextPanelNode = new SubTextPanelNode("Selected tab font", "Unselected tab font",
+				SubTextPanelNode subTextPanelNode = new SubTextPanelNode("Selected tab font",
+						UnifiedAccessPoint.getResourceString("Pref.font.description.tab.selected"), "Unselected tab font",
+						UnifiedAccessPoint.getResourceString("Pref.font.description.tab.unselected"),
 						launchProperty.getSelectedTabTitleFont(), launchProperty.getUnSelectedTabTitleFont());
-
 				subTextPanelNode.setTitle(tabFontName);
 				DefaultMutableTreeNode lafSetting = new DefaultMutableTreeNode(subTextPanelNode, false);
 				category.add(lafSetting);
@@ -227,6 +238,13 @@ public class PreferencePanel extends JPanel implements TreeSelectionListener {
 				DefaultMutableTreeNode lafSetting = new DefaultMutableTreeNode(dataDisplayFontPanel, false);
 				category.add(lafSetting);
 			}
+			{
+				globalFontFamilyPanel = new GlobalFontFamilyPanel(
+						launchProperty.getGlobalFontFamily(), this::applyGlobalFontFamilyToPanels);
+				DefaultMutableTreeNode globalFontNode = new DefaultMutableTreeNode(globalFontFamilyPanel, false);
+				category.insert(globalFontNode, 0);
+				defaultViewNode = globalFontNode;
+			}
 
 			{
 				LookAndFeelPanel lookAndFeelPanel = new LookAndFeelPanel();
@@ -245,6 +263,7 @@ public class PreferencePanel extends JPanel implements TreeSelectionListener {
 //				category.add(lafSetting);
 //			}
 
+			registerAppearanceFontPanels(category);
 		}
 
 		{
@@ -263,7 +282,6 @@ public class PreferencePanel extends JPanel implements TreeSelectionListener {
 				DefaultMutableTreeNode lafSetting = new DefaultMutableTreeNode(subTextPanelNode, false);
 				category.add(lafSetting);
 			}
-
 		}
 
 		{
@@ -280,11 +298,48 @@ public class PreferencePanel extends JPanel implements TreeSelectionListener {
 		return defaultViewNode;
 	}
 
+	private void collectFontAppearancePanels(Container container) {
+		if (container instanceof FontAppearancePanel) {
+			appearanceFontPanels.add((FontAppearancePanel) container);
+			return;
+		}
+		for (Component component : container.getComponents()) {
+			if (component instanceof Container) {
+				collectFontAppearancePanels((Container) component);
+			}
+		}
+	}
+
+	private void registerAppearanceFontPanels(DefaultMutableTreeNode category) {
+		for (int i = 0; i < category.getChildCount(); i++) {
+			Object userObject = ((DefaultMutableTreeNode) category.getChildAt(i)).getUserObject();
+			if (userObject instanceof Container) {
+				collectFontAppearancePanels((Container) userObject);
+			}
+		}
+	}
+
+	private void applyGlobalFontFamilyToPanels(String fontFamily) {
+		for (FontAppearancePanel panel : appearanceFontPanels) {
+			panel.setFontFamily(fontFamily);
+		}
+	}
+
+	GlobalFontFamilyPanel getGlobalFontFamilyPanel() {
+		return globalFontFamilyPanel;
+	}
+
+	List<FontAppearancePanel> getAppearanceFontPanels() {
+		return appearanceFontPanels;
+	}
+
 	public void restoreToDefaults() {
 		launchProperty.setRestoreToDefault(true);
 	}
 
 	public void applyAndClose() {
+		applyAppearanceFontSettings();
+
 		Object root = tree.getModel().getRoot();
 		DefaultMutableTreeNode rootType = (DefaultMutableTreeNode) root;
 		// Note: this is not the root
@@ -293,30 +348,11 @@ public class PreferencePanel extends JPanel implements TreeSelectionListener {
 		DefaultMutableTreeNode thirdRootChild = (DefaultMutableTreeNode) rootType.getChildAt(2);
 
 		int childCount = firstRootChild.getChildCount();
-
 		for (int i = 0; i < childCount; i++) {
 			DefaultMutableTreeNode child = (DefaultMutableTreeNode) firstRootChild.getChildAt(i);
 			Object userObject = child.getUserObject();
 
-			if (userObject instanceof SubTextPanelNode) {
-				SubTextPanelNode subPanel = (SubTextPanelNode) userObject;
-				switch (subPanel.toString()) {
-				case menuFontName:
-					launchProperty.setMenuFistLevelFont(subPanel.getUpFont());
-					launchProperty.setMenuSecondLevelFont(subPanel.getDownFont());
-					break;
-				case tabFontName:
-					launchProperty.setSelectedTabTitleFont(subPanel.getUpFont());
-					launchProperty.setUnSelectedTabTitleFont(subPanel.getDownFont());
-					break;
-				case moduleFontName:
-					launchProperty.setDefaultTitleFont(subPanel.getUpFont());
-					launchProperty.setDefaultFont(subPanel.getDownFont());
-					break;
-				default:
-					break;
-				}
-			} else if (userObject instanceof IconSizePrefJPanel) {
+			if (userObject instanceof IconSizePrefJPanel) {
 				IconSizePrefJPanel subPanel = (IconSizePrefJPanel) userObject;
 				Dimension defaultIconSize = subPanel.getDefaultIconSize();
 				Dimension tabIconSize = subPanel.getTabIconSize();
@@ -326,31 +362,6 @@ public class PreferencePanel extends JPanel implements TreeSelectionListener {
 
 				launchProperty.setTabIconHeight((byte) tabIconSize.height);
 				launchProperty.setTabIconWidth((byte) tabIconSize.width);
-			} else if (userObject instanceof HtmlDocumentPanel) {
-				HtmlDocumentPanel subPanel = (HtmlDocumentPanel) userObject;
-				Font upFont = subPanel.getUpFont();
-				launchProperty.setDocumentFont(upFont);
-			} else if (userObject instanceof DialogFontPanel) {
-				DialogFontPanel subPanel = (DialogFontPanel) userObject;
-				launchProperty.setDialogTitleFont(subPanel.getTitleFont());
-				launchProperty.setDialogContentFont(subPanel.getContentFont());
-				launchProperty.setDialogButtonFont(subPanel.getButtonFont());
-			} else if (userObject instanceof ComponentFontPanel) {
-				ComponentFontPanel subPanel = (ComponentFontPanel) userObject;
-				launchProperty.setLabelFont(subPanel.getLabelFont());
-				launchProperty.setButtonFont(subPanel.getButtonFont());
-				launchProperty.setCheckBoxFont(subPanel.getCheckBoxFont());
-			} else if (userObject instanceof InputFontPanel) {
-				InputFontPanel subPanel = (InputFontPanel) userObject;
-				launchProperty.setTextFieldFont(subPanel.getTextFieldFont());
-				launchProperty.setTextAreaFont(subPanel.getTextAreaFont());
-				launchProperty.setComboBoxFont(subPanel.getComboBoxFont());
-			} else if (userObject instanceof DataDisplayFontPanel) {
-				DataDisplayFontPanel subPanel = (DataDisplayFontPanel) userObject;
-				launchProperty.setTableFont(subPanel.getTableFont());
-				launchProperty.setTableHeaderFont(subPanel.getTableHeaderFont());
-				launchProperty.setListFont(subPanel.getListFont());
-				launchProperty.setTreeFont(subPanel.getTreeFont());
 			} else if (userObject instanceof ExternalProgramSettingJPanel) {
 				ExternalProgramSettingJPanel subPanel = (ExternalProgramSettingJPanel) userObject;
 				subPanel.saveTheFile();
@@ -389,6 +400,59 @@ public class PreferencePanel extends JPanel implements TreeSelectionListener {
 			launchProperty.saveTheProperties(false);
 		} catch (IOException e) {
 			e.printStackTrace();
+		}
+	}
+
+	void applyAppearanceFontSettings() {
+		launchProperty.applyGlobalFontFamily(globalFontFamilyPanel.getSelectedFamily());
+		Object root = tree.getModel().getRoot();
+		DefaultMutableTreeNode appearanceNode = (DefaultMutableTreeNode) ((DefaultMutableTreeNode) root)
+				.getFirstChild();
+		int childCount = appearanceNode.getChildCount();
+		for (int i = 0; i < childCount; i++) {
+			Object userObject = ((DefaultMutableTreeNode) appearanceNode.getChildAt(i)).getUserObject();
+			if (userObject instanceof SubTextPanelNode) {
+				SubTextPanelNode subPanel = (SubTextPanelNode) userObject;
+				switch (subPanel.toString()) {
+				case menuFontName:
+					launchProperty.setMenuFistLevelFont(subPanel.getUpFont());
+					launchProperty.setMenuSecondLevelFont(subPanel.getDownFont());
+					break;
+				case tabFontName:
+					launchProperty.setSelectedTabTitleFont(subPanel.getUpFont());
+					launchProperty.setUnSelectedTabTitleFont(subPanel.getDownFont());
+					break;
+				case moduleFontName:
+					launchProperty.setDefaultTitleFont(subPanel.getUpFont());
+					launchProperty.setDefaultFont(subPanel.getDownFont());
+					break;
+				default:
+					break;
+				}
+			} else if (userObject instanceof HtmlDocumentPanel) {
+				launchProperty.setDocumentFont(((HtmlDocumentPanel) userObject).getUpFont());
+			} else if (userObject instanceof DialogFontPanel) {
+				DialogFontPanel subPanel = (DialogFontPanel) userObject;
+				launchProperty.setDialogTitleFont(subPanel.getTitleFont());
+				launchProperty.setDialogContentFont(subPanel.getContentFont());
+				launchProperty.setDialogButtonFont(subPanel.getButtonFont());
+			} else if (userObject instanceof ComponentFontPanel) {
+				ComponentFontPanel subPanel = (ComponentFontPanel) userObject;
+				launchProperty.setLabelFont(subPanel.getLabelFont());
+				launchProperty.setButtonFont(subPanel.getButtonFont());
+				launchProperty.setCheckBoxFont(subPanel.getCheckBoxFont());
+			} else if (userObject instanceof InputFontPanel) {
+				InputFontPanel subPanel = (InputFontPanel) userObject;
+				launchProperty.setTextFieldFont(subPanel.getTextFieldFont());
+				launchProperty.setTextAreaFont(subPanel.getTextAreaFont());
+				launchProperty.setComboBoxFont(subPanel.getComboBoxFont());
+			} else if (userObject instanceof DataDisplayFontPanel) {
+				DataDisplayFontPanel subPanel = (DataDisplayFontPanel) userObject;
+				launchProperty.setTableFont(subPanel.getTableFont());
+				launchProperty.setTableHeaderFont(subPanel.getTableHeaderFont());
+				launchProperty.setListFont(subPanel.getListFont());
+				launchProperty.setTreeFont(subPanel.getTreeFont());
+			}
 		}
 	}
 }

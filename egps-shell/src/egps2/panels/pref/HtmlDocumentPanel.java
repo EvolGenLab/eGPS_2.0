@@ -10,6 +10,7 @@ import javax.swing.JCheckBox;
 import javax.swing.JPanel;
 
 import egps2.LaunchProperty;
+import egps2.UnifiedAccessPoint;
 import egps2.panels.FontAppearancePanel;
 
 @SuppressWarnings("serial")
@@ -27,13 +28,15 @@ public class HtmlDocumentPanel extends JPanel implements ActionListener{
 	public Font getUpFont() {
 		return upComp.getExampleLabel().getFont();
 	}
-	
+
 	public HtmlDocumentPanel(LaunchProperty launchProperty) {
 		
 		setLayout(new BorderLayout());
 
 		String[] availableFamilyList = GraphicsEnvironment.getLocalGraphicsEnvironment().getAvailableFontFamilyNames();
-		upComp = new FontAppearancePanel(title, availableFamilyList, launchProperty.getDocumentFont());
+		upComp = new FontAppearancePanel(title,
+				UnifiedAccessPoint.getResourceString("Pref.font.description.document"), availableFamilyList,
+				launchProperty.getDocumentFont());
 		
 		add(upComp, BorderLayout.CENTER);
 		

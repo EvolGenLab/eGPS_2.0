@@ -32,6 +32,7 @@ import java.util.Enumeration;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.function.Supplier;
 
 /**
  * BookmarkDisplayPanel belongs to a built-in eGPS module (loader, panel, or helper).
@@ -446,11 +447,23 @@ public class BookmarkDisplayPanel extends JPanel {
                 }
             }
 
-            if (defaultCategoryNode == null || exampleNode == null) {
-                log.info("DefaultCategory or Examples not found.");
-                initRootNode();
+            if (defaultCategoryNode == null) {
+                BookMarkNode defaultDir = new BookMarkNode();
+                defaultDir.setName(DEFAULT_CATEGORY);
+                defaultDir.setCategoryDirectory(true);
+                defaultCategoryNode = new DefaultMutableTreeNode(defaultDir);
+                treeRootNode.add(defaultCategoryNode);
+            }
+            if (exampleNode == null) {
+                BookMarkNode example = new BookMarkNode();
+                example.setCategoryDirectory(true);
+                example.setName(EXAMPLES);
+                exampleNode = new DefaultMutableTreeNode(example);
+                treeRootNode.insert(exampleNode, 0);
             }
         }
+
+        refreshExamples(exampleNode, voiceImportHandler.getNumberOfExamples(), voiceImportHandler::getExampleText);
 
         // create the tree by passing in the root node
         jTree = new JTree(treeRootNode);
@@ -507,14 +520,6 @@ public class BookmarkDisplayPanel extends JPanel {
             exampleNode = new DefaultMutableTreeNode(example);
             treeRootNode.add(exampleNode);
         }
-        // configure the examples
-        int numberOfExamples = voiceImportHandler.getNumberOfExamples();
-        for (int i = 0; i < numberOfExamples; i++) {
-            String name = "Example-" + (i + 1);
-            addLeafNodeSelfExamples(name, voiceImportHandler.getExampleText());
-        }
-
-
         {
             BookMarkNode defaultDir = new BookMarkNode();
             defaultDir.setName(DEFAULT_CATEGORY);
@@ -609,15 +614,21 @@ public class BookmarkDisplayPanel extends JPanel {
         return markNode;
     }
 
-    private void addLeafNodeSelfExamples(String name, String value) {
-        BookMarkNode markNode = new BookMarkNode();
-        markNode.setDesignAsLeaf(true);
-        markNode.setExample(true);
-        markNode.setName(name);
-        markNode.setContent(value);
-
-        DefaultMutableTreeNode node = new DefaultMutableTreeNode(markNode);
-        exampleNode.add(node);
+    static void refreshExamples(DefaultMutableTreeNode exampleNode, int numberOfExamples, Supplier<String> exampleText) {
+        for (int i = exampleNode.getChildCount() - 1; i >= 0; i--) {
+            DefaultMutableTreeNode child = (DefaultMutableTreeNode) exampleNode.getChildAt(i);
+            if (child.getUserObject() instanceof BookMarkNode bookmark && bookmark.isExample()) {
+                exampleNode.remove(i);
+            }
+        }
+        for (int i = 0; i < numberOfExamples; i++) {
+            BookMarkNode markNode = new BookMarkNode();
+            markNode.setDesignAsLeaf(true);
+            markNode.setExample(true);
+            markNode.setName("Example-" + (i + 1));
+            markNode.setContent(exampleText.get());
+            exampleNode.insert(new DefaultMutableTreeNode(markNode), i);
+        }
     }
 
     /**

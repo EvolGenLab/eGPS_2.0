@@ -7,6 +7,7 @@ import java.awt.GraphicsEnvironment;
 import javax.swing.BoxLayout;
 import javax.swing.JPanel;
 
+import egps2.UnifiedAccessPoint;
 import egps2.panels.FontAppearancePanel;
 
 @SuppressWarnings("serial")
@@ -29,14 +30,18 @@ public class InputFontPanel extends JPanel {
 		String[] availableFamilyList = GraphicsEnvironment.getLocalGraphicsEnvironment()
 				.getAvailableFontFamilyNames();
 
-		textFieldFontPanel = new FontAppearancePanel("TextField font", availableFamilyList, textFieldFont);
+		textFieldFontPanel = new FontAppearancePanel("TextField font",
+				UnifiedAccessPoint.getResourceString("Pref.font.description.input.textfield"), availableFamilyList,
+				textFieldFont);
 		rightContentPanel.add(textFieldFontPanel);
 
-		textAreaFontPanel = new FontAppearancePanel("TextArea font (monospaced recommended)", availableFamilyList,
-				textAreaFont);
+		textAreaFontPanel = new FontAppearancePanel("TextArea font (monospaced recommended)",
+				UnifiedAccessPoint.getResourceString("Pref.font.description.input.textarea"), availableFamilyList, textAreaFont);
 		rightContentPanel.add(textAreaFontPanel);
 
-		comboBoxFontPanel = new FontAppearancePanel("ComboBox font", availableFamilyList, comboBoxFont);
+		comboBoxFontPanel = new FontAppearancePanel("ComboBox font",
+				UnifiedAccessPoint.getResourceString("Pref.font.description.input.combobox"), availableFamilyList,
+				comboBoxFont);
 		rightContentPanel.add(comboBoxFontPanel);
 
 		setLayout(new BorderLayout());

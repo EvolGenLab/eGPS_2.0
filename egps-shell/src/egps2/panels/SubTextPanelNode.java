@@ -19,14 +19,19 @@ public class SubTextPanelNode extends JPanel{
 	private String title;
 	
 	public SubTextPanelNode(String upTitle, String downTitle,Font titleFont ,Font defaultFont) {
+		this(upTitle, "", downTitle, "", titleFont, defaultFont);
+	}
+
+	public SubTextPanelNode(String upTitle, String upDescription, String downTitle, String downDescription,
+			Font titleFont, Font defaultFont) {
 		JPanel rightContentPanel = new JPanel();
 		BoxLayout boxLayout = new BoxLayout(rightContentPanel, BoxLayout.Y_AXIS);
 		rightContentPanel.setLayout(boxLayout);
 
 		String[] availableFamilyList = GraphicsEnvironment.getLocalGraphicsEnvironment().getAvailableFontFamilyNames();
-		upComp = new FontAppearancePanel(upTitle, availableFamilyList, titleFont );
+		upComp = new FontAppearancePanel(upTitle, upDescription, availableFamilyList, titleFont );
 		rightContentPanel.add(upComp);
-		downComp = new FontAppearancePanel(downTitle, availableFamilyList, defaultFont);
+		downComp = new FontAppearancePanel(downTitle, downDescription, availableFamilyList, defaultFont);
 		rightContentPanel.add(downComp);
 		
 		
@@ -45,7 +50,7 @@ public class SubTextPanelNode extends JPanel{
 	public Font getDownFont() {
 		return downComp.getExampleLabel().getFont();
 	}
-	
+
 	@Override
 	public String toString() {
 		return this.title;

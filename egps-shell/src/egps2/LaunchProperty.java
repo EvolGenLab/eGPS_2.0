@@ -83,6 +83,7 @@ public class LaunchProperty {
 	private Font sliderFont;
 	private Font spinnerFont;
 	private Font scrollPaneFont;
+	private String globalFontFamily;
 
 	private String testDataDir;
 
@@ -110,6 +111,7 @@ public class LaunchProperty {
 		setSelectedTabTitleFont(defaultFontWithPriority.deriveFont(Font.BOLD));
 		setUnSelectedTabTitleFont(defaultFontWithPriority);
 		setDefaultFont(defaultFontWithPriority);
+		setGlobalFontFamily(defaultFontWithPriority.getFamily());
 		setDefaultTitleFont(new Font(defaultFontWithPriority.getFamily(), Font.BOLD, 13));
 		setDocumentFont(defaultFontWithPriority.deriveFont(16f));
 
@@ -162,6 +164,9 @@ public class LaunchProperty {
 		this.setSelectedTabTitleFont(convertFont(launchProperty.selectedTabTitleFont));
 		this.setUnSelectedTabTitleFont(convertFont(launchProperty.unSelectedTabTitleFont));
 		this.setDefaultFont(convertFont(launchProperty.defaultFont));
+		String savedGlobalFontFamily = launchProperty.globalFontFamily;
+		this.setGlobalFontFamily(savedGlobalFontFamily == null || savedGlobalFontFamily.isBlank()
+				? this.defaultFont.getFamily() : savedGlobalFontFamily);
 		this.setDefaultTitleFont(convertFont(launchProperty.defaultTitleFont));
 		this.setDocumentFont(convertFont(launchProperty.documentFont));
 
@@ -634,6 +639,53 @@ public class LaunchProperty {
 
     public void setScrollPaneFont(Font scrollPaneFont) {
         this.scrollPaneFont = scrollPaneFont;
+    }
+
+    public String getGlobalFontFamily() {
+        return globalFontFamily;
+    }
+
+    public void setGlobalFontFamily(String globalFontFamily) {
+        this.globalFontFamily = globalFontFamily;
+    }
+
+    /** Apply one family to every shell-level font while retaining each font's size and style. */
+    public void applyGlobalFontFamily(String fontFamily) {
+        if (fontFamily == null || fontFamily.isBlank()) {
+            return;
+        }
+
+        setGlobalFontFamily(fontFamily);
+        setMenuFistLevelFont(withFamily(menuFistLevelFont, fontFamily));
+        setMenuSecondLevelFont(withFamily(menuSecondLevelFont, fontFamily));
+        setSelectedTabTitleFont(withFamily(selectedTabTitleFont, fontFamily));
+        setUnSelectedTabTitleFont(withFamily(unSelectedTabTitleFont, fontFamily));
+        setDefaultFont(withFamily(defaultFont, fontFamily));
+        setDefaultTitleFont(withFamily(defaultTitleFont, fontFamily));
+        setDocumentFont(withFamily(documentFont, fontFamily));
+        setDialogTitleFont(withFamily(dialogTitleFont, fontFamily));
+        setDialogContentFont(withFamily(dialogContentFont, fontFamily));
+        setDialogButtonFont(withFamily(dialogButtonFont, fontFamily));
+        setLabelFont(withFamily(labelFont, fontFamily));
+        setButtonFont(withFamily(buttonFont, fontFamily));
+        setCheckBoxFont(withFamily(checkBoxFont, fontFamily));
+        setTextFieldFont(withFamily(textFieldFont, fontFamily));
+        setTextAreaFont(withFamily(textAreaFont, fontFamily));
+        setComboBoxFont(withFamily(comboBoxFont, fontFamily));
+        setTableFont(withFamily(tableFont, fontFamily));
+        setTableHeaderFont(withFamily(tableHeaderFont, fontFamily));
+        setListFont(withFamily(listFont, fontFamily));
+        setTreeFont(withFamily(treeFont, fontFamily));
+        setToolTipFont(withFamily(toolTipFont, fontFamily));
+        setToolBarFont(withFamily(toolBarFont, fontFamily));
+        setProgressBarFont(withFamily(progressBarFont, fontFamily));
+        setSliderFont(withFamily(sliderFont, fontFamily));
+        setSpinnerFont(withFamily(spinnerFont, fontFamily));
+        setScrollPaneFont(withFamily(scrollPaneFont, fontFamily));
+    }
+
+    private Font withFamily(Font font, String fontFamily) {
+        return new Font(fontFamily, font.getStyle(), font.getSize());
     }
 
     /**

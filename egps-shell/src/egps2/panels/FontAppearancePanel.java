@@ -37,43 +37,73 @@ public class FontAppearancePanel extends JPanel {
 	 * @param initFont 
 	 */
 	public FontAppearancePanel(String name, String[] availableFamilyList, Font exampleFont) {
+		this(name, "", availableFamilyList, exampleFont);
+	}
+
+	public FontAppearancePanel(String name, String description, String[] availableFamilyList, Font exampleFont) {
 		
 		LaunchProperty lauchProperty = UnifiedAccessPoint.getLaunchProperty();
-		
+		String tooltipStr = UnifiedAccessPoint.getResourceString("Pref.font.tooltip");
+		String detailTooltip = description == null || description.isBlank() ? tooltipStr
+				: "<html>" + description + "<br>" + tooltipStr.replace("<html>", "").replace("</html>", "")
+						+ "</html>";
 
 		JPanel fontPanel = new JPanel(new GridBagLayout());
+		setName(name);
 		fontPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
 		fontPanel.setAlignmentY(Component.TOP_ALIGNMENT);
+		fontPanel.setName(name);
+		fontPanel.setToolTipText(detailTooltip);
 		fontPanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.lightGray, 1), name,
 				TitledBorder.LEFT, TitledBorder.TOP, lauchProperty.getDefaultTitleFont()));
+
+		int labelRow = description == null || description.isBlank() ? 0 : 1;
+		int controlRow = labelRow + 1;
+		int exampleRow = labelRow + 2;
+		if (description != null && !description.isBlank()) {
+			JLabel descriptionLabel = new JLabel(description);
+			descriptionLabel.setFont(lauchProperty.getDefaultFont());
+			descriptionLabel.setToolTipText(detailTooltip);
+			GridBagConstraints descriptionConstraints = new GridBagConstraints();
+			descriptionConstraints.insets = new Insets(3, 5, 4, 5);
+			descriptionConstraints.anchor = GridBagConstraints.WEST;
+			descriptionConstraints.gridx = 0;
+			descriptionConstraints.gridy = 0;
+			descriptionConstraints.gridwidth = 3;
+			descriptionConstraints.fill = GridBagConstraints.HORIZONTAL;
+			fontPanel.add(descriptionLabel, descriptionConstraints);
+		}
 
 		GridBagConstraints gridBagConstraints = new GridBagConstraints();
 		gridBagConstraints.insets = new Insets(5, 5, 5, 5);
 		gridBagConstraints.anchor = GridBagConstraints.WEST;
 		gridBagConstraints.gridx = 0;
-		gridBagConstraints.gridy = 0;
+		gridBagConstraints.gridy = labelRow;
 
 		JLabel familyLabel = new JLabel(UnifiedAccessPoint.getResourceString("Pref.font.family.name"));
 		familyLabel.setFont(lauchProperty.getDefaultFont());
+		familyLabel.setToolTipText(detailTooltip);
 		fontPanel.add(familyLabel, gridBagConstraints);
 
 		GridBagConstraints gridBagConstraints2 = new GridBagConstraints();
 		gridBagConstraints2.insets = new Insets(5, 5, 5, 5);
 		gridBagConstraints2.anchor = GridBagConstraints.WEST;
 		gridBagConstraints2.gridx = 1;
-		gridBagConstraints2.gridy = 0;
+		gridBagConstraints2.gridy = labelRow;
 
 		JLabel styleLabel = new JLabel(UnifiedAccessPoint.getResourceString("Pref.font.style.name"));
 		styleLabel.setFont(lauchProperty.getDefaultFont());
+		styleLabel.setToolTipText(detailTooltip);
 		fontPanel.add(styleLabel, gridBagConstraints2);
 
 		GridBagConstraints gridBagConstraints3 = new GridBagConstraints();
 		gridBagConstraints3.insets = new Insets(5, 5, 5, 0);
 		gridBagConstraints3.anchor = GridBagConstraints.WEST;
 		gridBagConstraints3.gridx = 2;
-		gridBagConstraints3.gridy = 0;
+		gridBagConstraints3.gridy = labelRow;
 		JLabel sizeLabel = new JLabel(UnifiedAccessPoint.getResourceString("Pref.font.size.name"));
 		sizeLabel.setFont(lauchProperty.getDefaultFont());
+		sizeLabel.setToolTipText(detailTooltip);
 		fontPanel.add(sizeLabel, gridBagConstraints3);
 
 		JPanel examplePanel = new JPanel(new GridBagLayout());
@@ -99,7 +129,7 @@ public class FontAppearancePanel extends JPanel {
 
 		GridBagConstraints gridBagConstraints5 = new GridBagConstraints();
 		gridBagConstraints5.gridx = 0;
-		gridBagConstraints5.gridy = 2;
+		gridBagConstraints5.gridy = exampleRow;
 		gridBagConstraints5.gridwidth = 3;
 		gridBagConstraints5.gridheight = 1;
 		gridBagConstraints5.fill = GridBagConstraints.BOTH;
@@ -114,9 +144,7 @@ public class FontAppearancePanel extends JPanel {
 		}
 		
 		
-		String tooltipStr = UnifiedAccessPoint.getResourceString("Pref.font.tooltip");
-		
-		fontFamilyComboBox.setToolTipText(tooltipStr);
+		fontFamilyComboBox.setToolTipText(detailTooltip);
 		fontFamilyComboBox.setFont(lauchProperty.getDefaultFont());
 		fontFamilyComboBox.setSelectedItem(exampleFont.getFamily());
 		fontFamilyComboBox.setFocusable(false);
@@ -138,19 +166,18 @@ public class FontAppearancePanel extends JPanel {
 		GridBagConstraints gridBagConstraints6 = new GridBagConstraints();
 		gridBagConstraints6.insets = new Insets(0, 0, 5, 5);
 		gridBagConstraints6.gridx = 0;
-		gridBagConstraints6.gridy = 1;
+		gridBagConstraints6.gridy = controlRow;
 		gridBagConstraints6.gridwidth = 1;
 		gridBagConstraints6.gridheight = 1;
 		gridBagConstraints6.fill = GridBagConstraints.BOTH;
 		gridBagConstraints6.anchor = GridBagConstraints.WEST;
 
-		gridBagConstraints.gridy = 1;
 		fontPanel.add(fontFamilyComboBox, gridBagConstraints6);
 
 		GridBagConstraints gridBagConstraints7 = new GridBagConstraints();
 		gridBagConstraints7.insets = new Insets(0, 0, 5, 5);
 		gridBagConstraints7.gridx = 1;
-		gridBagConstraints7.gridy = 1;
+		gridBagConstraints7.gridy = controlRow;
 		gridBagConstraints7.gridwidth = 1;
 		gridBagConstraints7.gridheight = 1;
 		gridBagConstraints7.fill = GridBagConstraints.BOTH;
@@ -164,7 +191,7 @@ public class FontAppearancePanel extends JPanel {
 		}
 		fontStyleComboBox.setFont(lauchProperty.getDefaultFont());
 		fontStyleComboBox.setFocusable(false);
-		fontStyleComboBox.setToolTipText(tooltipStr);
+		fontStyleComboBox.setToolTipText(detailTooltip);
 		
 		int style = exampleFont.getStyle();
 		fontStyleComboBox.setSelectedIndex(style);
@@ -175,16 +202,26 @@ public class FontAppearancePanel extends JPanel {
 		GridBagConstraints gridBagConstraints8 = new GridBagConstraints();
 		gridBagConstraints8.insets = new Insets(0, 0, 5, 0);
 		gridBagConstraints8.gridx = 2;
-		gridBagConstraints8.gridy = 1;
+		gridBagConstraints8.gridy = controlRow;
 		gridBagConstraints8.gridwidth = 1;
 		gridBagConstraints8.gridheight = 1;
 		gridBagConstraints8.fill = GridBagConstraints.BOTH;
 		gridBagConstraints8.anchor = GridBagConstraints.WEST;
 		fontSizeComboBox = new JComboBox<>();
-		fontSizeComboBox.setToolTipText(tooltipStr);
+		fontSizeComboBox.setToolTipText(detailTooltip);
 
 		for (int i = 4; i < 30; i++) {
 			fontSizeComboBox.addItem(i);
+		}
+		boolean hasCurrentFontSize = false;
+		for (int i = 0; i < fontSizeComboBox.getItemCount(); i++) {
+			if (fontSizeComboBox.getItemAt(i).intValue() == exampleFont.getSize()) {
+				hasCurrentFontSize = true;
+				break;
+			}
+		}
+		if (!hasCurrentFontSize) {
+			fontSizeComboBox.addItem(exampleFont.getSize());
 		}
 		fontSizeComboBox.setFont(lauchProperty.getDefaultFont());
 		fontSizeComboBox.setFocusable(false);
@@ -204,6 +241,10 @@ public class FontAppearancePanel extends JPanel {
 	
 	public JLabel getExampleLabel() {
 		return exampleLabel;
+	}
+
+	public void setFontFamily(String fontFamily) {
+		fontFamilyComboBox.setSelectedItem(fontFamily);
 	}
 
 }

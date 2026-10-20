@@ -7,6 +7,7 @@ import java.awt.GraphicsEnvironment;
 import javax.swing.BoxLayout;
 import javax.swing.JPanel;
 
+import egps2.UnifiedAccessPoint;
 import egps2.panels.FontAppearancePanel;
 
 @SuppressWarnings("serial")
@@ -29,13 +30,19 @@ public class DialogFontPanel extends JPanel {
 		String[] availableFamilyList = GraphicsEnvironment.getLocalGraphicsEnvironment()
 				.getAvailableFontFamilyNames();
 
-		titleFontPanel = new FontAppearancePanel("Dialog title font", availableFamilyList, dialogTitleFont);
+		titleFontPanel = new FontAppearancePanel("Dialog title font",
+				UnifiedAccessPoint.getResourceString("Pref.font.description.dialog.title"), availableFamilyList,
+				dialogTitleFont);
 		rightContentPanel.add(titleFontPanel);
 
-		contentFontPanel = new FontAppearancePanel("Dialog content font", availableFamilyList, dialogContentFont);
+		contentFontPanel = new FontAppearancePanel("Dialog content font",
+				UnifiedAccessPoint.getResourceString("Pref.font.description.dialog.content"), availableFamilyList,
+				dialogContentFont);
 		rightContentPanel.add(contentFontPanel);
 
-		buttonFontPanel = new FontAppearancePanel("Dialog button font", availableFamilyList, dialogButtonFont);
+		buttonFontPanel = new FontAppearancePanel("Dialog button font",
+				UnifiedAccessPoint.getResourceString("Pref.font.description.dialog.button"), availableFamilyList,
+				dialogButtonFont);
 		rightContentPanel.add(buttonFontPanel);
 
 		setLayout(new BorderLayout());

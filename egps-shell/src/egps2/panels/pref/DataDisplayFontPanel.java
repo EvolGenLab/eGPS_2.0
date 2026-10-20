@@ -7,6 +7,7 @@ import java.awt.GraphicsEnvironment;
 import javax.swing.BoxLayout;
 import javax.swing.JPanel;
 
+import egps2.UnifiedAccessPoint;
 import egps2.panels.FontAppearancePanel;
 
 @SuppressWarnings("serial")
@@ -30,16 +31,21 @@ public class DataDisplayFontPanel extends JPanel {
 		String[] availableFamilyList = GraphicsEnvironment.getLocalGraphicsEnvironment()
 				.getAvailableFontFamilyNames();
 
-		tableFontPanel = new FontAppearancePanel("Table cell font", availableFamilyList, tableFont);
+		tableFontPanel = new FontAppearancePanel("Table cell font",
+				UnifiedAccessPoint.getResourceString("Pref.font.description.data.table"), availableFamilyList, tableFont);
 		rightContentPanel.add(tableFontPanel);
 
-		tableHeaderFontPanel = new FontAppearancePanel("Table header font", availableFamilyList, tableHeaderFont);
+		tableHeaderFontPanel = new FontAppearancePanel("Table header font",
+				UnifiedAccessPoint.getResourceString("Pref.font.description.data.table.header"), availableFamilyList,
+				tableHeaderFont);
 		rightContentPanel.add(tableHeaderFontPanel);
 
-		listFontPanel = new FontAppearancePanel("List font", availableFamilyList, listFont);
+		listFontPanel = new FontAppearancePanel("List font",
+				UnifiedAccessPoint.getResourceString("Pref.font.description.data.list"), availableFamilyList, listFont);
 		rightContentPanel.add(listFontPanel);
 
-		treeFontPanel = new FontAppearancePanel("Tree font", availableFamilyList, treeFont);
+		treeFontPanel = new FontAppearancePanel("Tree font",
+				UnifiedAccessPoint.getResourceString("Pref.font.description.data.tree"), availableFamilyList, treeFont);
 		rightContentPanel.add(treeFontPanel);
 
 		setLayout(new BorderLayout());

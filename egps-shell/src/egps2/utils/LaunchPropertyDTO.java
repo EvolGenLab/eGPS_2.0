@@ -15,6 +15,7 @@ import egps2.LaunchProperty;
 		"locationY",
 		"should_auto_click_import",
 		"antialiasOption",
+		"globalFontFamily",
 		"defaultFont",
 		"defaultTitleFont",
 		"documentFont",
@@ -119,6 +120,7 @@ public class LaunchPropertyDTO {
 	public int tabIconHeight = 16;
 	public int tabIconWidth = 16;
 	public boolean should_auto_click_import = false;
+	public String globalFontFamily;
 
 	public String antialiasOption;
 
@@ -184,6 +186,7 @@ public class LaunchPropertyDTO {
 		this.tabIconHeight = launchProperty.getTabIconHeight();
 		this.tabIconWidth = launchProperty.getTabIconWidth();
 		this.should_auto_click_import = launchProperty.isShould_auto_click_import();
+		this.globalFontFamily = launchProperty.getGlobalFontFamily();
 		this.antialiasOption = launchProperty.getantialiasOption();
 		this.isEnglish = launchProperty.isEnglish();
 		this.testDataDir = launchProperty.getTestDataDir();
