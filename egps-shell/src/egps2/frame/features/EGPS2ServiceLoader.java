@@ -158,7 +158,19 @@ public class EGPS2ServiceLoader<T> {
         log.info("Discovered {} modules via reflection (including plugins)", discoveredModules.size());
 
         // 2. Read config file
+        File configFile = new File(configFilePath);
+        boolean configWasMissing = !configFile.exists();
         Map<String, Boolean> configuredModules = readConfigFile(configFilePath);
+        if (configWasMissing) {
+            if (writeGeneratedConfig(configFile, discoveredModules)) {
+                configuredModules = readConfigFile(configFilePath);
+            } else {
+                configuredModules = new LinkedHashMap<>();
+                for (String className : discoveredModules) {
+                    configuredModules.put(className, true);
+                }
+            }
+        }
         log.info("Found {} modules in config file", configuredModules.size());
 
         // 3. Merge results
@@ -297,6 +309,34 @@ public class EGPS2ServiceLoader<T> {
         }
 
         return result;
+    }
+
+    /** Writes an initial user configuration from the modules discovered at startup. */
+    private boolean writeGeneratedConfig(File configFile, Set<String> discoveredModules) {
+        try {
+            File parent = configFile.getParentFile();
+            if (parent != null) {
+                FileUtils.forceMkdir(parent);
+            }
+
+            List<String> modules = new ArrayList<>(discoveredModules);
+            Collections.sort(modules);
+            StringBuilder content = new StringBuilder()
+                .append("# eGPS2 Module Loading Configuration\n")
+                .append("# Generated from modules discovered at startup\n")
+                .append("# Format: <FullClassName>\\t<true|false>\n")
+                .append("# Lines starting with # are comments\n\n");
+            for (String module : modules) {
+                content.append(module).append('\t').append("true\n");
+            }
+            FileUtils.writeStringToFile(configFile, content.toString(), StandardCharsets.UTF_8);
+            log.info("Generated module config file with {} discovered modules: {}",
+                modules.size(), configFile.getAbsolutePath());
+            return true;
+        } catch (IOException e) {
+            log.error("Error generating module config file {}", configFile, e);
+            return false;
+        }
     }
 
     /**
