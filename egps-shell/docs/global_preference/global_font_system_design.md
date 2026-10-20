@@ -51,7 +51,7 @@ The current implementation still uses that historical path, so the documentation
 
 ## 5. Current Preference Entry
 
-Users mainly adjust fonts through `File -> Preference -> Appearance`.
+Users mainly adjust fonts through `File -> Preference -> Fonts`.
 
 `PreferencePanel` currently provides panels or entry points for:
 
@@ -63,7 +63,11 @@ Users mainly adjust fonts through `File -> Preference -> Appearance`.
 - basic component fonts
 - input-component fonts
 - data-display fonts
-- neighboring appearance settings such as icon size
+- All fonts overview
+
+All fonts changes the font family while preserving each font's size and style. The eight grouped pages provide individual adjustments, with short usage descriptions, hover details, and live previews. Changes are saved with Apply and close; cancelling discards pending font edits.
+
+Look and feel and icon size remain under Appearance.
 
 ## 6. Current System Boundary
 

@@ -1,102 +1,70 @@
 package egps2.panels.pref;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
+import java.awt.Font;
 import java.awt.GraphicsEnvironment;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
-import java.awt.Insets;
 import java.util.function.Consumer;
 
 import javax.swing.BorderFactory;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.border.TitledBorder;
+import javax.swing.JTextArea;
 
 import egps2.LaunchProperty;
 import egps2.UnifiedAccessPoint;
 
 /** Preference page for changing the family of all shell-level fonts at once. */
 @SuppressWarnings("serial")
-public class GlobalFontFamilyPanel extends JPanel {
+public class GlobalFontFamilyPanel extends FontPreferencePage {
 
-    private final JComboBox<String> fontFamilyComboBox;
+	private final JComboBox<String> fontFamilyComboBox;
 
-    public GlobalFontFamilyPanel(String selectedFamily, Consumer<String> familyChangeListener) {
-        LaunchProperty launchProperty = UnifiedAccessPoint.getLaunchProperty();
-        String[] availableFamilies = GraphicsEnvironment.getLocalGraphicsEnvironment()
-                .getAvailableFontFamilyNames();
+	public GlobalFontFamilyPanel(String selectedFamily, Consumer<String> familyChangeListener) {
+		super(UnifiedAccessPoint.getResourceString("Pref.font.global.name"));
+		LaunchProperty property = UnifiedAccessPoint.getLaunchProperty();
+		String tooltip = UnifiedAccessPoint.getResourceString("Pref.font.global.tooltip");
+		JTextArea description = description(UnifiedAccessPoint.getResourceString("Pref.font.global.description"));
+		description.setToolTipText(tooltip);
+		add(description, "growx, wmin 0, gapbottom 0");
 
-        JPanel content = new JPanel(new GridBagLayout());
-        String description = UnifiedAccessPoint.getResourceString("Pref.font.global.description");
-        String tooltip = UnifiedAccessPoint.getResourceString("Pref.font.global.tooltip");
-        content.setToolTipText(tooltip);
-        content.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.lightGray, 1),
-                UnifiedAccessPoint.getResourceString("Pref.font.global.name"), TitledBorder.LEFT,
-                TitledBorder.TOP, launchProperty.getDefaultTitleFont()));
+		JLabel familyLabel = new JLabel(UnifiedAccessPoint.getResourceString("Pref.font.global.family.name"));
+		familyLabel.setFont(property.getDefaultFont());
+		add(familyLabel, "gapbottom 0");
+		fontFamilyComboBox = new JComboBox<>(GraphicsEnvironment.getLocalGraphicsEnvironment()
+				.getAvailableFontFamilyNames());
+		fontFamilyComboBox.setFont(property.getDefaultFont());
+		fontFamilyComboBox.setPrototypeDisplayValue("Microsoft YaHei UI");
+		fontFamilyComboBox.setSelectedItem(selectedFamily);
+		fontFamilyComboBox.setToolTipText(tooltip);
+		familyLabel.setLabelFor(fontFamilyComboBox);
+		add(fontFamilyComboBox, "growx, wmin 0, gaptop -16");
 
-        JLabel descriptionLabel = new JLabel(description);
-        descriptionLabel.setFont(launchProperty.getDefaultFont());
-        descriptionLabel.setToolTipText(tooltip);
+		JLabel previewTitle = new JLabel(UnifiedAccessPoint.getResourceString("Pref.font.example.name"));
+		previewTitle.setFont(property.getDefaultTitleFont());
+		add(previewTitle, "gapbottom 0");
+		JLabel preview = new JLabel(UnifiedAccessPoint.getResourceString("Pref.font.sample"));
+		preview.setFont(new Font(selectedFamily, Font.PLAIN, property.getDefaultFont().getSize()));
+		preview.setBorder(BorderFactory.createEmptyBorder(8, 0, 8, 0));
+		add(preview, "growx, wmin 0, gaptop -12");
+		fontFamilyComboBox.addActionListener(e -> {
+			String family = getSelectedFamily();
+			if (family != null) {
+				preview.setFont(new Font(family, preview.getFont().getStyle(), preview.getFont().getSize()));
+				familyChangeListener.accept(family);
+				revalidate();
+			}
+		});
+	}
 
-        JLabel familyLabel = new JLabel(UnifiedAccessPoint.getResourceString("Pref.font.family.name"));
-        familyLabel.setFont(launchProperty.getDefaultFont());
-        familyLabel.setToolTipText(tooltip);
+	public String getSelectedFamily() {
+		return (String) fontFamilyComboBox.getSelectedItem();
+	}
 
-        fontFamilyComboBox = new JComboBox<>();
-        for (String family : availableFamilies) {
-            fontFamilyComboBox.addItem(family);
-        }
-        fontFamilyComboBox.setFont(launchProperty.getDefaultFont());
-        fontFamilyComboBox.setToolTipText(tooltip);
-        if (selectedFamily != null) {
-            fontFamilyComboBox.setSelectedItem(selectedFamily);
-        }
-        fontFamilyComboBox.addActionListener(e -> {
-            Object selected = fontFamilyComboBox.getSelectedItem();
-            if (selected != null) {
-                familyChangeListener.accept(selected.toString());
-            }
-        });
+	public void setSelectedFamily(String fontFamily) {
+		fontFamilyComboBox.setSelectedItem(fontFamily);
+	}
 
-        GridBagConstraints descriptionConstraints = new GridBagConstraints();
-        descriptionConstraints.gridx = 0;
-        descriptionConstraints.gridy = 0;
-        descriptionConstraints.gridwidth = 2;
-        descriptionConstraints.fill = GridBagConstraints.HORIZONTAL;
-        descriptionConstraints.anchor = GridBagConstraints.WEST;
-        descriptionConstraints.insets = new Insets(5, 5, 8, 5);
-        content.add(descriptionLabel, descriptionConstraints);
-
-        GridBagConstraints labelConstraints = new GridBagConstraints();
-        labelConstraints.gridx = 0;
-        labelConstraints.gridy = 1;
-        labelConstraints.anchor = GridBagConstraints.WEST;
-        labelConstraints.insets = new Insets(5, 5, 5, 5);
-        content.add(familyLabel, labelConstraints);
-
-        GridBagConstraints comboConstraints = new GridBagConstraints();
-        comboConstraints.gridx = 1;
-        comboConstraints.gridy = 1;
-        comboConstraints.anchor = GridBagConstraints.WEST;
-        comboConstraints.fill = GridBagConstraints.HORIZONTAL;
-        comboConstraints.weightx = 1;
-        comboConstraints.insets = new Insets(5, 5, 5, 5);
-        content.add(fontFamilyComboBox, comboConstraints);
-
-        setLayout(new BorderLayout());
-        add(content, BorderLayout.CENTER);
-        setBorder(null);
-        setToolTipText(tooltip);
-    }
-
-    public String getSelectedFamily() {
-        Object selected = fontFamilyComboBox.getSelectedItem();
-        return selected == null ? null : selected.toString();
-    }
-
-    public void setSelectedFamily(String fontFamily) {
-        fontFamilyComboBox.setSelectedItem(fontFamily);
-    }
+	@Override
+	public String toString() {
+		return UnifiedAccessPoint.getResourceString("Pref.font.global.name");
+	}
 }

@@ -1,11 +1,7 @@
 package egps2.panels.pref;
 
-import java.awt.BorderLayout;
 import java.awt.Font;
 import java.awt.GraphicsEnvironment;
-
-import javax.swing.BoxLayout;
-import javax.swing.JPanel;
 
 import egps2.UnifiedAccessPoint;
 import egps2.panels.FontAppearancePanel;
@@ -14,41 +10,33 @@ import egps2.panels.FontAppearancePanel;
 /**
  * InputFontPanel manages input component font settings
  */
-public class InputFontPanel extends JPanel {
+public class InputFontPanel extends FontPreferencePage {
 
 	private FontAppearancePanel textFieldFontPanel;
 	private FontAppearancePanel textAreaFontPanel;
 	private FontAppearancePanel comboBoxFontPanel;
 
-	private String title = "Input fonts";
+	private String title = "Text input";
 
 	public InputFontPanel(Font textFieldFont, Font textAreaFont, Font comboBoxFont) {
-		JPanel rightContentPanel = new JPanel();
-		BoxLayout boxLayout = new BoxLayout(rightContentPanel, BoxLayout.Y_AXIS);
-		rightContentPanel.setLayout(boxLayout);
+		super("Text input");
 
 		String[] availableFamilyList = GraphicsEnvironment.getLocalGraphicsEnvironment()
 				.getAvailableFontFamilyNames();
 
-		textFieldFontPanel = new FontAppearancePanel("TextField font",
+		textFieldFontPanel = new FontAppearancePanel("Text fields",
 				UnifiedAccessPoint.getResourceString("Pref.font.description.input.textfield"), availableFamilyList,
 				textFieldFont);
-		rightContentPanel.add(textFieldFontPanel);
+		add(textFieldFontPanel);
 
-		textAreaFontPanel = new FontAppearancePanel("TextArea font (monospaced recommended)",
+		textAreaFontPanel = new FontAppearancePanel("Text areas",
 				UnifiedAccessPoint.getResourceString("Pref.font.description.input.textarea"), availableFamilyList, textAreaFont);
-		rightContentPanel.add(textAreaFontPanel);
+		add(textAreaFontPanel);
 
-		comboBoxFontPanel = new FontAppearancePanel("ComboBox font",
+		comboBoxFontPanel = new FontAppearancePanel("Drop-down lists",
 				UnifiedAccessPoint.getResourceString("Pref.font.description.input.combobox"), availableFamilyList,
 				comboBoxFont);
-		rightContentPanel.add(comboBoxFontPanel);
-
-		setLayout(new BorderLayout());
-		rightContentPanel.setBorder(null);
-		add(rightContentPanel, BorderLayout.CENTER);
-
-		setBorder(null);
+		add(comboBoxFontPanel);
 	}
 
 	public Font getTextFieldFont() {

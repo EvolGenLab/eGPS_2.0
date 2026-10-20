@@ -1,13 +1,11 @@
 package egps2.panels.pref;
 
-import java.awt.BorderLayout;
 import java.awt.Font;
 import java.awt.GraphicsEnvironment;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import javax.swing.JCheckBox;
-import javax.swing.JPanel;
 
 import egps2.LaunchProperty;
 import egps2.UnifiedAccessPoint;
@@ -17,13 +15,13 @@ import egps2.panels.FontAppearancePanel;
 /**
  * HtmlDocumentPanel is a reusable Swing panel or dialog within eGPS.
  */
-public class HtmlDocumentPanel extends JPanel implements ActionListener{
+public class HtmlDocumentPanel extends FontPreferencePage implements ActionListener{
 
 	private LaunchProperty launchProperty;
 
 	private FontAppearancePanel upComp;
 	
-	private String title = "Document font";
+	private String title = "Documents";
 	
 	public Font getUpFont() {
 		return upComp.getExampleLabel().getFont();
@@ -31,14 +29,14 @@ public class HtmlDocumentPanel extends JPanel implements ActionListener{
 
 	public HtmlDocumentPanel(LaunchProperty launchProperty) {
 		
-		setLayout(new BorderLayout());
+		super("Documents");
 
 		String[] availableFamilyList = GraphicsEnvironment.getLocalGraphicsEnvironment().getAvailableFontFamilyNames();
-		upComp = new FontAppearancePanel(title,
+		upComp = new FontAppearancePanel("Document text",
 				UnifiedAccessPoint.getResourceString("Pref.font.description.document"), availableFamilyList,
 				launchProperty.getDocumentFont());
 		
-		add(upComp, BorderLayout.CENTER);
+		add(upComp);
 		
 		this.launchProperty = launchProperty;
 		

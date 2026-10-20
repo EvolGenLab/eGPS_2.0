@@ -1,11 +1,7 @@
 package egps2.panels.pref;
 
-import java.awt.BorderLayout;
 import java.awt.Font;
 import java.awt.GraphicsEnvironment;
-
-import javax.swing.BoxLayout;
-import javax.swing.JPanel;
 
 import egps2.UnifiedAccessPoint;
 import egps2.panels.FontAppearancePanel;
@@ -14,45 +10,37 @@ import egps2.panels.FontAppearancePanel;
 /**
  * DataDisplayFontPanel manages data display component font settings
  */
-public class DataDisplayFontPanel extends JPanel {
+public class DataDisplayFontPanel extends FontPreferencePage {
 
 	private FontAppearancePanel tableFontPanel;
 	private FontAppearancePanel tableHeaderFontPanel;
 	private FontAppearancePanel listFontPanel;
 	private FontAppearancePanel treeFontPanel;
 
-	private String title = "Data display fonts";
+	private String title = "Data views";
 
 	public DataDisplayFontPanel(Font tableFont, Font tableHeaderFont, Font listFont, Font treeFont) {
-		JPanel rightContentPanel = new JPanel();
-		BoxLayout boxLayout = new BoxLayout(rightContentPanel, BoxLayout.Y_AXIS);
-		rightContentPanel.setLayout(boxLayout);
+		super("Data views");
 
 		String[] availableFamilyList = GraphicsEnvironment.getLocalGraphicsEnvironment()
 				.getAvailableFontFamilyNames();
 
-		tableFontPanel = new FontAppearancePanel("Table cell font",
+		tableFontPanel = new FontAppearancePanel("Table cells",
 				UnifiedAccessPoint.getResourceString("Pref.font.description.data.table"), availableFamilyList, tableFont);
-		rightContentPanel.add(tableFontPanel);
+		add(tableFontPanel);
 
-		tableHeaderFontPanel = new FontAppearancePanel("Table header font",
+		tableHeaderFontPanel = new FontAppearancePanel("Table headers",
 				UnifiedAccessPoint.getResourceString("Pref.font.description.data.table.header"), availableFamilyList,
 				tableHeaderFont);
-		rightContentPanel.add(tableHeaderFontPanel);
+		add(tableHeaderFontPanel);
 
-		listFontPanel = new FontAppearancePanel("List font",
+		listFontPanel = new FontAppearancePanel("Lists",
 				UnifiedAccessPoint.getResourceString("Pref.font.description.data.list"), availableFamilyList, listFont);
-		rightContentPanel.add(listFontPanel);
+		add(listFontPanel);
 
-		treeFontPanel = new FontAppearancePanel("Tree font",
+		treeFontPanel = new FontAppearancePanel("Trees",
 				UnifiedAccessPoint.getResourceString("Pref.font.description.data.tree"), availableFamilyList, treeFont);
-		rightContentPanel.add(treeFontPanel);
-
-		setLayout(new BorderLayout());
-		rightContentPanel.setBorder(null);
-		add(rightContentPanel, BorderLayout.CENTER);
-
-		setBorder(null);
+		add(treeFontPanel);
 	}
 
 	public Font getTableFont() {

@@ -1,17 +1,15 @@
 package egps2.panels;
 
-import java.awt.BorderLayout;
 import java.awt.Font;
 import java.awt.GraphicsEnvironment;
 
-import javax.swing.BoxLayout;
-import javax.swing.JPanel;
+import egps2.panels.pref.FontPreferencePage;
 
 @SuppressWarnings("serial")
 /**
  * SubTextPanelNode is a reusable Swing panel or dialog within eGPS.
  */
-public class SubTextPanelNode extends JPanel{
+public class SubTextPanelNode extends FontPreferencePage{
 	
 	private FontAppearancePanel upComp;
 	private FontAppearancePanel downComp;
@@ -24,23 +22,13 @@ public class SubTextPanelNode extends JPanel{
 
 	public SubTextPanelNode(String upTitle, String upDescription, String downTitle, String downDescription,
 			Font titleFont, Font defaultFont) {
-		JPanel rightContentPanel = new JPanel();
-		BoxLayout boxLayout = new BoxLayout(rightContentPanel, BoxLayout.Y_AXIS);
-		rightContentPanel.setLayout(boxLayout);
+		super(null);
 
 		String[] availableFamilyList = GraphicsEnvironment.getLocalGraphicsEnvironment().getAvailableFontFamilyNames();
 		upComp = new FontAppearancePanel(upTitle, upDescription, availableFamilyList, titleFont );
-		rightContentPanel.add(upComp);
+		add(upComp);
 		downComp = new FontAppearancePanel(downTitle, downDescription, availableFamilyList, defaultFont);
-		rightContentPanel.add(downComp);
-		
-		
-		
-		setLayout(new BorderLayout());
-		rightContentPanel.setBorder(null);
-		add(rightContentPanel, BorderLayout.CENTER);
-		
-		setBorder(null);
+		add(downComp);
 	}
 	
 	public Font getUpFont() {
@@ -58,6 +46,7 @@ public class SubTextPanelNode extends JPanel{
 	
 	public void setTitle(String title) {
 		this.title = title;
+		setPageTitle(title);
 	}
 	
 	

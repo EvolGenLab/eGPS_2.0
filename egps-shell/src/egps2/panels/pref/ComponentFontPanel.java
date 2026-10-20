@@ -1,11 +1,7 @@
 package egps2.panels.pref;
 
-import java.awt.BorderLayout;
 import java.awt.Font;
 import java.awt.GraphicsEnvironment;
-
-import javax.swing.BoxLayout;
-import javax.swing.JPanel;
 
 import egps2.UnifiedAccessPoint;
 import egps2.panels.FontAppearancePanel;
@@ -14,42 +10,34 @@ import egps2.panels.FontAppearancePanel;
 /**
  * ComponentFontPanel manages component-related font settings
  */
-public class ComponentFontPanel extends JPanel {
+public class ComponentFontPanel extends FontPreferencePage {
 
 	private FontAppearancePanel labelFontPanel;
 	private FontAppearancePanel buttonFontPanel;
 	private FontAppearancePanel checkBoxFontPanel;
 
-	private String title = "Component fonts";
+	private String title = "Controls";
 
 	public ComponentFontPanel(Font labelFont, Font buttonFont, Font checkBoxFont) {
-		JPanel rightContentPanel = new JPanel();
-		BoxLayout boxLayout = new BoxLayout(rightContentPanel, BoxLayout.Y_AXIS);
-		rightContentPanel.setLayout(boxLayout);
+		super("Controls");
 
 		String[] availableFamilyList = GraphicsEnvironment.getLocalGraphicsEnvironment()
 				.getAvailableFontFamilyNames();
 
-		labelFontPanel = new FontAppearancePanel("Label font",
+		labelFontPanel = new FontAppearancePanel("Labels",
 				UnifiedAccessPoint.getResourceString("Pref.font.description.component.label"), availableFamilyList,
 				labelFont);
-		rightContentPanel.add(labelFontPanel);
+		add(labelFontPanel);
 
-		buttonFontPanel = new FontAppearancePanel("Button font",
+		buttonFontPanel = new FontAppearancePanel("Buttons",
 				UnifiedAccessPoint.getResourceString("Pref.font.description.component.button"), availableFamilyList,
 				buttonFont);
-		rightContentPanel.add(buttonFontPanel);
+		add(buttonFontPanel);
 
-		checkBoxFontPanel = new FontAppearancePanel("CheckBox / RadioButton font",
+		checkBoxFontPanel = new FontAppearancePanel("Checkboxes and radio buttons",
 				UnifiedAccessPoint.getResourceString("Pref.font.description.component.checkbox"), availableFamilyList,
 				checkBoxFont);
-		rightContentPanel.add(checkBoxFontPanel);
-
-		setLayout(new BorderLayout());
-		rightContentPanel.setBorder(null);
-		add(rightContentPanel, BorderLayout.CENTER);
-
-		setBorder(null);
+		add(checkBoxFontPanel);
 	}
 
 	public Font getLabelFont() {

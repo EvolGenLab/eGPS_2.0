@@ -1,244 +1,93 @@
 package egps2.panels;
 
-import java.awt.Color;
-import java.awt.Component;
 import java.awt.Font;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
-import java.awt.Insets;
-import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import javax.swing.BorderFactory;
-import javax.swing.BoxLayout;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.border.TitledBorder;
+import javax.swing.JSeparator;
+import javax.swing.JTextArea;
 
 import egps2.LaunchProperty;
 import egps2.UnifiedAccessPoint;
+import egps2.panels.pref.FontPreferencePage;
+import net.miginfocom.swing.MigLayout;
 
+/** A compact font editor with a live preview. */
 @SuppressWarnings("serial")
-/**
- * FontAppearancePanel is a reusable Swing panel or dialog within eGPS.
- */
 public class FontAppearancePanel extends JPanel {
 
-	private JComboBox<Integer> fontSizeComboBox;
-	private JComboBox<String> fontFamilyComboBox;
-	private JComboBox<String> fontStyleComboBox;
-	private JLabel exampleLabel;
+	private final JComboBox<Integer> fontSizeComboBox = new JComboBox<>();
+	private final JComboBox<String> fontFamilyComboBox;
+	private final JComboBox<String> fontStyleComboBox;
+	private final JLabel exampleLabel;
 
-
-	/**
-	 * Create the panel.
-	 * @param availableFamilyList 
-	 * @param initFont 
-	 */
 	public FontAppearancePanel(String name, String[] availableFamilyList, Font exampleFont) {
 		this(name, "", availableFamilyList, exampleFont);
 	}
 
 	public FontAppearancePanel(String name, String description, String[] availableFamilyList, Font exampleFont) {
-		
-		LaunchProperty lauchProperty = UnifiedAccessPoint.getLaunchProperty();
-		String tooltipStr = UnifiedAccessPoint.getResourceString("Pref.font.tooltip");
-		String detailTooltip = description == null || description.isBlank() ? tooltipStr
-				: "<html>" + description + "<br>" + tooltipStr.replace("<html>", "").replace("</html>", "")
-						+ "</html>";
-
-		JPanel fontPanel = new JPanel(new GridBagLayout());
+		super(new MigLayout("insets 0, fillx, wrap 3, gapy 6",
+				"[grow,fill,0:180:][fill,110:125:][fill,55:65:]"));
+		LaunchProperty property = UnifiedAccessPoint.getLaunchProperty();
 		setName(name);
-		fontPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
-		fontPanel.setAlignmentY(Component.TOP_ALIGNMENT);
-		fontPanel.setName(name);
-		fontPanel.setToolTipText(detailTooltip);
-		fontPanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.lightGray, 1), name,
-				TitledBorder.LEFT, TitledBorder.TOP, lauchProperty.getDefaultTitleFont()));
+		String tooltip = UnifiedAccessPoint.getResourceString("Pref.font.tooltip");
+		String detail = description == null || description.isBlank() ? tooltip :
+				"<html>" + description + "<br>" + tooltip.replace("<html>", "").replace("</html>", "") + "</html>";
+		setToolTipText(detail);
 
-		int labelRow = description == null || description.isBlank() ? 0 : 1;
-		int controlRow = labelRow + 1;
-		int exampleRow = labelRow + 2;
+		JLabel title = new JLabel(name);
+		title.setFont(property.getDefaultTitleFont());
+		title.setToolTipText(detail);
+		add(title, "span 3");
 		if (description != null && !description.isBlank()) {
-			JLabel descriptionLabel = new JLabel(description);
-			descriptionLabel.setFont(lauchProperty.getDefaultFont());
-			descriptionLabel.setToolTipText(detailTooltip);
-			GridBagConstraints descriptionConstraints = new GridBagConstraints();
-			descriptionConstraints.insets = new Insets(3, 5, 4, 5);
-			descriptionConstraints.anchor = GridBagConstraints.WEST;
-			descriptionConstraints.gridx = 0;
-			descriptionConstraints.gridy = 0;
-			descriptionConstraints.gridwidth = 3;
-			descriptionConstraints.fill = GridBagConstraints.HORIZONTAL;
-			fontPanel.add(descriptionLabel, descriptionConstraints);
+			JTextArea usage = FontPreferencePage.description(description);
+			usage.setToolTipText(detail);
+			add(usage, "span 3, growx, wmin 0");
+		}
+		for (String key : new String[] { "family", "style", "size" }) {
+			JLabel label = new JLabel(UnifiedAccessPoint.getResourceString("Pref.font." + key + ".name"));
+			label.setFont(property.getDefaultFont());
+			add(label);
 		}
 
-		GridBagConstraints gridBagConstraints = new GridBagConstraints();
-		gridBagConstraints.insets = new Insets(5, 5, 5, 5);
-		gridBagConstraints.anchor = GridBagConstraints.WEST;
-		gridBagConstraints.gridx = 0;
-		gridBagConstraints.gridy = labelRow;
-
-		JLabel familyLabel = new JLabel(UnifiedAccessPoint.getResourceString("Pref.font.family.name"));
-		familyLabel.setFont(lauchProperty.getDefaultFont());
-		familyLabel.setToolTipText(detailTooltip);
-		fontPanel.add(familyLabel, gridBagConstraints);
-
-		GridBagConstraints gridBagConstraints2 = new GridBagConstraints();
-		gridBagConstraints2.insets = new Insets(5, 5, 5, 5);
-		gridBagConstraints2.anchor = GridBagConstraints.WEST;
-		gridBagConstraints2.gridx = 1;
-		gridBagConstraints2.gridy = labelRow;
-
-		JLabel styleLabel = new JLabel(UnifiedAccessPoint.getResourceString("Pref.font.style.name"));
-		styleLabel.setFont(lauchProperty.getDefaultFont());
-		styleLabel.setToolTipText(detailTooltip);
-		fontPanel.add(styleLabel, gridBagConstraints2);
-
-		GridBagConstraints gridBagConstraints3 = new GridBagConstraints();
-		gridBagConstraints3.insets = new Insets(5, 5, 5, 0);
-		gridBagConstraints3.anchor = GridBagConstraints.WEST;
-		gridBagConstraints3.gridx = 2;
-		gridBagConstraints3.gridy = labelRow;
-		JLabel sizeLabel = new JLabel(UnifiedAccessPoint.getResourceString("Pref.font.size.name"));
-		sizeLabel.setFont(lauchProperty.getDefaultFont());
-		sizeLabel.setToolTipText(detailTooltip);
-		fontPanel.add(sizeLabel, gridBagConstraints3);
-
-		JPanel examplePanel = new JPanel(new GridBagLayout());
-
-		GridBagConstraints gridBagConstraints4 = new GridBagConstraints();
-		gridBagConstraints4.insets = new Insets(5, 5, 5, 5);
-		gridBagConstraints4.anchor = GridBagConstraints.CENTER;
-		gridBagConstraints4.gridx = 0;
-		gridBagConstraints4.gridy = 0;
-
-		
-		String examStr = UnifiedAccessPoint.getResourceString("Pref.font.example.name");
-		
-		examplePanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.lightGray, 1),
-				examStr, TitledBorder.LEFT, TitledBorder.TOP, lauchProperty.getDefaultTitleFont()));
-
-		String sampleText = UnifiedAccessPoint.getResourceString("Pref.font.sample");
-		
-		exampleLabel = new JLabel(sampleText);
-		exampleLabel.setFont(exampleFont);
-
-		examplePanel.add(exampleLabel, gridBagConstraints4);
-
-		GridBagConstraints gridBagConstraints5 = new GridBagConstraints();
-		gridBagConstraints5.gridx = 0;
-		gridBagConstraints5.gridy = exampleRow;
-		gridBagConstraints5.gridwidth = 3;
-		gridBagConstraints5.gridheight = 1;
-		gridBagConstraints5.fill = GridBagConstraints.BOTH;
-		gridBagConstraints5.anchor = GridBagConstraints.WEST;
-		fontPanel.add(examplePanel, gridBagConstraints5);
-
-		
-
-		fontFamilyComboBox = new JComboBox<String>();
-		for (String string : availableFamilyList) {
-			fontFamilyComboBox.addItem(string);
-		}
-		
-		
-		fontFamilyComboBox.setToolTipText(detailTooltip);
-		fontFamilyComboBox.setFont(lauchProperty.getDefaultFont());
+		fontFamilyComboBox = new JComboBox<>(availableFamilyList);
+		fontFamilyComboBox.setPrototypeDisplayValue("Microsoft YaHei UI");
 		fontFamilyComboBox.setSelectedItem(exampleFont.getFamily());
-		fontFamilyComboBox.setFocusable(false);
-
-		ActionListener actionListener = new ActionListener() {
-
-			@Override
-			public void actionPerformed(ActionEvent e) {
-				String fontFamily = (String) fontFamilyComboBox.getSelectedItem().toString();
-				int fontSize = Integer.valueOf(fontSizeComboBox.getSelectedItem().toString());
-				int fontStyle = Integer.valueOf(fontStyleComboBox.getSelectedIndex());
-
-				exampleLabel.setFont(new Font(fontFamily, fontStyle, fontSize));
-			}
-		};
-
-		fontFamilyComboBox.addActionListener(actionListener);
-
-		GridBagConstraints gridBagConstraints6 = new GridBagConstraints();
-		gridBagConstraints6.insets = new Insets(0, 0, 5, 5);
-		gridBagConstraints6.gridx = 0;
-		gridBagConstraints6.gridy = controlRow;
-		gridBagConstraints6.gridwidth = 1;
-		gridBagConstraints6.gridheight = 1;
-		gridBagConstraints6.fill = GridBagConstraints.BOTH;
-		gridBagConstraints6.anchor = GridBagConstraints.WEST;
-
-		fontPanel.add(fontFamilyComboBox, gridBagConstraints6);
-
-		GridBagConstraints gridBagConstraints7 = new GridBagConstraints();
-		gridBagConstraints7.insets = new Insets(0, 0, 5, 5);
-		gridBagConstraints7.gridx = 1;
-		gridBagConstraints7.gridy = controlRow;
-		gridBagConstraints7.gridwidth = 1;
-		gridBagConstraints7.gridheight = 1;
-		gridBagConstraints7.fill = GridBagConstraints.BOTH;
-		gridBagConstraints7.anchor = GridBagConstraints.WEST;
-
-		// Font里面这三个style 的顺序是 PLAIN BOLD ITALILC
-		String[] styleList = new String[] { "PLAIN", "BOLD", "ITALIC" ,"BOLD+ITALIC"};
-		fontStyleComboBox = new JComboBox<String>();
-		for (String string : styleList) {
-			fontStyleComboBox.addItem(string);
+		fontStyleComboBox = new JComboBox<>(new String[] { "Regular", "Bold", "Italic", "Bold italic" });
+		fontStyleComboBox.setSelectedIndex(exampleFont.getStyle());
+		for (int size = 4; size < 30; size++) {
+			fontSizeComboBox.addItem(size);
 		}
-		fontStyleComboBox.setFont(lauchProperty.getDefaultFont());
-		fontStyleComboBox.setFocusable(false);
-		fontStyleComboBox.setToolTipText(detailTooltip);
-		
-		int style = exampleFont.getStyle();
-		fontStyleComboBox.setSelectedIndex(style);
-		fontStyleComboBox.addActionListener(actionListener);
-
-		fontPanel.add(fontStyleComboBox, gridBagConstraints7);
-
-		GridBagConstraints gridBagConstraints8 = new GridBagConstraints();
-		gridBagConstraints8.insets = new Insets(0, 0, 5, 0);
-		gridBagConstraints8.gridx = 2;
-		gridBagConstraints8.gridy = controlRow;
-		gridBagConstraints8.gridwidth = 1;
-		gridBagConstraints8.gridheight = 1;
-		gridBagConstraints8.fill = GridBagConstraints.BOTH;
-		gridBagConstraints8.anchor = GridBagConstraints.WEST;
-		fontSizeComboBox = new JComboBox<>();
-		fontSizeComboBox.setToolTipText(detailTooltip);
-
-		for (int i = 4; i < 30; i++) {
-			fontSizeComboBox.addItem(i);
-		}
-		boolean hasCurrentFontSize = false;
-		for (int i = 0; i < fontSizeComboBox.getItemCount(); i++) {
-			if (fontSizeComboBox.getItemAt(i).intValue() == exampleFont.getSize()) {
-				hasCurrentFontSize = true;
-				break;
-			}
-		}
-		if (!hasCurrentFontSize) {
+		if (exampleFont.getSize() < 4 || exampleFont.getSize() >= 30) {
 			fontSizeComboBox.addItem(exampleFont.getSize());
 		}
-		fontSizeComboBox.setFont(lauchProperty.getDefaultFont());
-		fontSizeComboBox.setFocusable(false);
-
-		
 		fontSizeComboBox.setSelectedItem(exampleFont.getSize());
-		fontSizeComboBox.addActionListener(actionListener);
+		for (JComboBox<?> combo : new JComboBox<?>[] { fontFamilyComboBox, fontStyleComboBox, fontSizeComboBox }) {
+			combo.setFont(property.getDefaultFont());
+			combo.setToolTipText(detail);
+			add(combo, "growx, wmin 0");
+		}
 
+		exampleLabel = new JLabel(UnifiedAccessPoint.getResourceString("Pref.font.sample"));
+		exampleLabel.setFont(exampleFont);
+		exampleLabel.setBorder(BorderFactory.createEmptyBorder(8, 0, 8, 0));
+		exampleLabel.setToolTipText(exampleLabel.getText());
+		add(exampleLabel, "span 3, growx, wmin 0");
+		add(new JSeparator(), "span 3, growx, gaptop 4");
 
-		fontPanel.add(fontSizeComboBox, gridBagConstraints8);
-
-		BoxLayout boxLayout = new BoxLayout(this, BoxLayout.Y_AXIS);
-		setLayout(boxLayout);
-		add(fontPanel);
-
+		ActionListener listener = e -> {
+			exampleLabel.setFont(new Font((String) fontFamilyComboBox.getSelectedItem(),
+					fontStyleComboBox.getSelectedIndex(), (Integer) fontSizeComboBox.getSelectedItem()));
+			revalidate();
+		};
+		fontFamilyComboBox.addActionListener(listener);
+		fontStyleComboBox.addActionListener(listener);
+		fontSizeComboBox.addActionListener(listener);
 	}
-	
+
 	public JLabel getExampleLabel() {
 		return exampleLabel;
 	}
@@ -246,5 +95,4 @@ public class FontAppearancePanel extends JPanel {
 	public void setFontFamily(String fontFamily) {
 		fontFamilyComboBox.setSelectedItem(fontFamily);
 	}
-
 }

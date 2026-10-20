@@ -1,11 +1,7 @@
 package egps2.panels.pref;
 
-import java.awt.BorderLayout;
 import java.awt.Font;
 import java.awt.GraphicsEnvironment;
-
-import javax.swing.BoxLayout;
-import javax.swing.JPanel;
 
 import egps2.UnifiedAccessPoint;
 import egps2.panels.FontAppearancePanel;
@@ -14,42 +10,34 @@ import egps2.panels.FontAppearancePanel;
 /**
  * DialogFontPanel manages dialog-related font settings
  */
-public class DialogFontPanel extends JPanel {
+public class DialogFontPanel extends FontPreferencePage {
 
 	private FontAppearancePanel titleFontPanel;
 	private FontAppearancePanel contentFontPanel;
 	private FontAppearancePanel buttonFontPanel;
 
-	private String title = "Dialog fonts";
+	private String title = "Dialogs";
 
 	public DialogFontPanel(Font dialogTitleFont, Font dialogContentFont, Font dialogButtonFont) {
-		JPanel rightContentPanel = new JPanel();
-		BoxLayout boxLayout = new BoxLayout(rightContentPanel, BoxLayout.Y_AXIS);
-		rightContentPanel.setLayout(boxLayout);
+		super("Dialogs");
 
 		String[] availableFamilyList = GraphicsEnvironment.getLocalGraphicsEnvironment()
 				.getAvailableFontFamilyNames();
 
-		titleFontPanel = new FontAppearancePanel("Dialog title font",
+		titleFontPanel = new FontAppearancePanel("Titles",
 				UnifiedAccessPoint.getResourceString("Pref.font.description.dialog.title"), availableFamilyList,
 				dialogTitleFont);
-		rightContentPanel.add(titleFontPanel);
+		add(titleFontPanel);
 
-		contentFontPanel = new FontAppearancePanel("Dialog content font",
+		contentFontPanel = new FontAppearancePanel("Messages",
 				UnifiedAccessPoint.getResourceString("Pref.font.description.dialog.content"), availableFamilyList,
 				dialogContentFont);
-		rightContentPanel.add(contentFontPanel);
+		add(contentFontPanel);
 
-		buttonFontPanel = new FontAppearancePanel("Dialog button font",
+		buttonFontPanel = new FontAppearancePanel("Buttons",
 				UnifiedAccessPoint.getResourceString("Pref.font.description.dialog.button"), availableFamilyList,
 				dialogButtonFont);
-		rightContentPanel.add(buttonFontPanel);
-
-		setLayout(new BorderLayout());
-		rightContentPanel.setBorder(null);
-		add(rightContentPanel, BorderLayout.CENTER);
-
-		setBorder(null);
+		add(buttonFontPanel);
 	}
 
 	public Font getTitleFont() {

@@ -20,7 +20,8 @@ import egps2.utils.LaunchPropertyDTO;
 public class GlobalFontFamilyTest {
 
     public static void main(String[] args) throws Exception {
-        Path isolatedHome = Files.createTempDirectory("egps-global-font-test");
+        Files.createDirectories(Path.of("temp"));
+        Path isolatedHome = Files.createTempDirectory(Path.of("temp"), "egps-global-font-test-").toAbsolutePath();
         System.setProperty("user.home", isolatedHome.toString());
 
         LaunchProperty seed = new LaunchProperty();
@@ -36,7 +37,7 @@ public class GlobalFontFamilyTest {
         SwingUtilities.invokeAndWait(() -> {
             PreferencePanel preferencePanel = new PreferencePanel(property);
             List<FontAppearancePanel> panels = preferencePanel.getAppearanceFontPanels();
-            check(panels.size() == 20, "Expected all 20 existing Appearance font controls.");
+            check(panels.size() == 20, "Expected all 20 existing font controls.");
             appearanceFontsReference.set(panels.stream().map(p -> p.getExampleLabel().getFont()).toArray(Font[]::new));
 
             GlobalFontFamilyPanel globalPanel = preferencePanel.getGlobalFontFamilyPanel();
@@ -51,7 +52,7 @@ public class GlobalFontFamilyTest {
             }
 
             FontAppearancePanel tableFontPanel = panels.stream()
-                    .filter(panel -> "Table cell font".equals(panel.getName()))
+                    .filter(panel -> "Table cells".equals(panel.getName()))
                     .findFirst()
                     .orElseThrow(() -> new AssertionError("Table cell font control not found."));
             tableFontPanel.setFontFamily("Monospaced");

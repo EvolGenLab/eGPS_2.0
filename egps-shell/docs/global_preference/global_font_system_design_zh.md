@@ -51,7 +51,7 @@
 
 ## 5. 当前 Preference 入口
 
-当前用户主要通过 `File -> Preference -> Appearance` 调整字体。
+当前用户主要通过 `File -> Preference -> Fonts` 调整字体。
 
 当前 `PreferencePanel` 中已经提供了这些面板或入口：
 
@@ -63,7 +63,11 @@
 - 基础组件字体
 - 输入组件字体
 - 数据展示字体
-- 外观与图标尺寸等相邻设置
+- All fonts 统一字体首页
+
+外观主题与图标尺寸仍在 Appearance 分类中。
+
+All fonts 只统一字体，保留各项字号和样式。八个用途分组支持单独调整，页面提供简短用途说明、悬停详情与即时预览。点击 Apply and close 保存；取消则丢弃待应用的字体修改。
 
 ## 6. 当前系统边界
 
