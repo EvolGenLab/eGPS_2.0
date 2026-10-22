@@ -147,7 +147,7 @@ public abstract class VersatileOpenInputClickAbstractGuiBase implements Runnable
     /**
      * 该方法来源于一个需求：
      * 每次调用VOICE界面之后，示例数据总是不能从头开始。（调用VOICE有两种：一种是弹出独立Dialog形式还有一种是内嵌在模块中）
-     * 所以这里新增一个方法，它会在出现VOICE之前被调用，开发者可以在这里实现一些功能。例如重置exampleIndex
+     * 该方法在每次创建VOICE面板时、读取任何示例文本之前调用一次，例如用于重置exampleIndex。
      */
     protected void actionBeforeVoiceGuiAppear() {
 
@@ -254,6 +254,9 @@ public abstract class VersatileOpenInputClickAbstractGuiBase implements Runnable
      * @return JPanel 导入数据对话框的面板。
      */
     public JPanel generateImportDataDialogGUI() {
+        // 在创建示例书签和输入区之前重置示例状态。
+        actionBeforeVoiceGuiAppear();
+
         // 初始化树视图组件，用于导入对话框的一部分界面
         bookmarkDisplayPanel = new BookmarkDisplayPanel(this);
 
@@ -290,9 +293,6 @@ public abstract class VersatileOpenInputClickAbstractGuiBase implements Runnable
         // 创建底部面板，用于容纳书签输入面板和执行按钮
         JPanel bottomPanel = new JPanel(new BorderLayout(0, 2));
 
-        // 用方法以处理任何外观相关的初始化，需在获取示例文本前调用
-        // 这个方法的调用要在 getExampleText()方法之前
-        actionBeforeVoiceGuiAppear();
         {
             {
                 // 创建数据导入面板，并设置其内容
