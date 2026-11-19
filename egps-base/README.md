@@ -53,6 +53,8 @@ Repository helper scripts:
 
 `build_jar.sh` packages the current `target/classes` tree, so compile or package first when needed.
 
+Run `mvn clean package` to stage the shared SVG export runtime in `target/svg-runtime/`. Copy the runtime JARs alongside the rebuilt eGPS JARs in the installation's `dependency-egps/`. Keep one version of each artifact. The original Apache Batik JARs include their LICENSE and NOTICE under `META-INF/`.
+
 Maven produces `target/egps-base-0.0.1-SNAPSHOT.jar` by default; deployment scripts produce `egps-base-0.0.1.jar`. The different names are intentional. The `.sh` scripts require Bash, and the deployment script's `/mnt/c/...` paths are intended for WSL.
 
 ## Documentation

@@ -5,15 +5,26 @@ import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.awt.image.RenderedImage;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.List;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
+import javax.imageio.ImageIO;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
 
+import org.apache.batik.svggen.ImageHandlerBase64Encoder;
+import org.apache.batik.svggen.SVGGeneratorContext;
+import org.apache.batik.svggen.SVGGraphics2D;
+import org.apache.batik.svggen.SVGGraphics2DIOException;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
@@ -25,9 +36,42 @@ import org.knowm.xchart.internal.chartpart.Chart;
 import de.rototor.pdfbox.graphics2d.PdfBoxGraphics2D;
 
 /**
- * Utility for exporting Swing graphics and charts to PDF vector format.
+ * Utility for exporting Swing graphics and charts to vector formats.
  */
 public class EGPSVectorExporter {
+
+	public static void exportAsSVG(SwingDisplayInterface display, Dimension size, File file) throws IOException {
+		SVGGraphics2D graphics;
+		try {
+			var document = DocumentBuilderFactory.newDefaultInstance().newDocumentBuilder().newDocument();
+			var context = SVGGeneratorContext.createDefault(document);
+			// Use the JDK PNG writer so svggen can embed images without Batik's codec module.
+			context.setImageHandler(new ImageHandlerBase64Encoder() {
+				@Override
+				public void encodeImage(RenderedImage image, OutputStream output) throws SVGGraphics2DIOException {
+					try {
+						if (!ImageIO.write(image, "png", output)) {
+							throw new IOException("PNG image writer is unavailable");
+						}
+					} catch (IOException e) {
+						throw new SVGGraphics2DIOException(e);
+					}
+				}
+			});
+			graphics = new SVGGraphics2D(context, false);
+		} catch (ParserConfigurationException e) {
+			throw new IOException("Cannot initialize SVG output", e);
+		}
+		try {
+			graphics.setSVGCanvasSize(size);
+			display.visualize(graphics);
+			try (var writer = Files.newBufferedWriter(file.toPath(), StandardCharsets.UTF_8)) {
+				graphics.stream(writer, false);
+			}
+		} finally {
+			graphics.dispose();
+		}
+	}
 
 	public static void exportAsPDF(SwingDisplayInterface display, Dimension chart, File file) throws IOException {
 		PDDocument document = new PDDocument();

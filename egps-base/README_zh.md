@@ -53,6 +53,8 @@ java -cp "dependency-egps/*" gui.simple.tools.FilePathNormalizedGUI
 
 `build_jar.sh` 会直接打包当前的 `target/classes`，因此在需要时应先完成编译或打包。
 
+运行 `mvn clean package` 会把共享 SVG 导出运行时暂存到 `target/svg-runtime/`。将这些 JAR 与重建的 eGPS JAR 一起复制到安装目录的 `dependency-egps/`，每个依赖保留一个版本。Apache Batik 的许可和声明位于原始 JAR 的 `META-INF/`。
+
 Maven 默认产物为 `target/egps-base-0.0.1-SNAPSHOT.jar`；部署脚本生成 `egps-base-0.0.1.jar`，名称不同是正常约定。`.sh` 脚本需要 Bash，部署脚本中的 `/mnt/c/...` 路径适用于 WSL。
 
 ## 文档入口

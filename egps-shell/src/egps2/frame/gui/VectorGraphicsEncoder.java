@@ -10,13 +10,12 @@ import org.apache.pdfbox.cos.COSDocument;
 import com.itextpdf.text.DocumentException;
 
 import de.erichseifert.vectorgraphics2d.Document;
-import de.erichseifert.vectorgraphics2d.Processor;
 import de.erichseifert.vectorgraphics2d.VectorGraphics2D;
 import de.erichseifert.vectorgraphics2d.eps.EPSProcessor;
 import de.erichseifert.vectorgraphics2d.intermediate.CommandSequence;
-import de.erichseifert.vectorgraphics2d.svg.SVGProcessor;
 import de.erichseifert.vectorgraphics2d.util.PageSize;
 import egps2.utils.common.util.EGPSPrintUtilities;
+import graphic.engine.guirelated.EGPSVectorExporter;
 
 /**
  * A helper class with static methods for saving Charts as vectors
@@ -53,19 +52,10 @@ public final class VectorGraphicsEncoder {
 			return;
 		}
 
-		FileOutputStream file = new FileOutputStream(addFileExtension(fileName, vectorGraphicsFormat));
-		Processor p = null;
-
-		switch (vectorGraphicsFormat) {
-		case EPS:
-			p = new EPSProcessor();
-			break;
-//		case SVG:
-//			p = new SVGProcessor();
-//			break;
-		default:
-			p = new SVGProcessor();
-			break;
+		String output = addFileExtension(fileName, vectorGraphicsFormat);
+		if (vectorGraphicsFormat == VectorGraphicsFormat.SVG) {
+			EGPSVectorExporter.exportAsSVG(chart::paint, chart.getSize(), new File(output));
+			return;
 		}
 
 		VectorGraphics2D vg2d = new VectorGraphics2D();
@@ -76,15 +66,15 @@ public final class VectorGraphicsEncoder {
 		chart.paint(vg2d);
 
 		PageSize pageSize = new PageSize(0.0, 0.0, chart.getWidth(), chart.getHeight());
-		Document doc = p.getDocument(commands, pageSize);
+		Document doc = new EPSProcessor().getDocument(commands, pageSize);
 		if (doc instanceof COSDocument) {
 			COSDocument doc2 = (COSDocument) doc;
 			doc2.close();
 		}
 
-		doc.writeTo(file);
-
-		file.close();
+		try (FileOutputStream file = new FileOutputStream(output)) {
+			doc.writeTo(file);
+		}
 	}
 
 	/**
