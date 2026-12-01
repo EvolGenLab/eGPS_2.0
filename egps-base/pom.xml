@@ -244,11 +244,13 @@
             </exclusions>
         </dependency>
 
+<!-- Removed legacy javax.mail (CDDL-1.1 / GPLv2-only) unused after retiring email bug reporter
         <dependency>
             <groupId>com.sun.mail</groupId>
             <artifactId>javax.mail</artifactId>
             <version>1.6.2</version>
         </dependency>
+-->
 
         <dependency>
             <groupId>org.apache.poi</groupId>
