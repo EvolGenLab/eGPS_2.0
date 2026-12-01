@@ -111,8 +111,8 @@ public class ReflectDialog extends JDialog {
 					textArea.setFont(defaultFont);
 					textArea.setWrapStyleWord(true);
 					textArea.setLineWrap(true);
-					String res = "Dear user, thanks for using eGPS and offering your feedback. We will pay special attention to all feedback you have. You can contact us by emailing to the following address: yudalang@ucas.edu.cn ;lihaipeng@sinh.ac.cn. You can also communicate with other eGPS users by join our QQ group: 550899355.\r\n"
-							+ "Of course, you can use this feedback module to give us your advice or report the problems you ran into when using eGPS. If you are to report a problem, please provide a description of how the problem occurred. If possible, submit the problematic file in the file upload window. Also don't forget to leave your e-mail so that we can contact you. All your advice will help eGPS develop better! Thank you.\r\n"
+					String res = "Dear user, thanks for using eGPS and offering your feedback. You can submit bug reports or feature requests on GitHub: https://github.com/EvolGenLab/eGPS_2.0/issues, or contact us by email at: yudalang@ucas.edu.cn ; lihaipeng@sinh.ac.cn (QQ group: 550899355).\r\n"
+							+ "You may also use this dialog to prepare a structured report (including platform and Java version); clicking Copy Report copies the formatted text to your clipboard so you can paste it directly into a GitHub issue or email.\r\n"
 							+ "";
 					textArea.setText(res);
 					GridBagConstraints gbc_textArea = new GridBagConstraints();
@@ -273,31 +273,22 @@ public class ReflectDialog extends JDialog {
 			buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
 			getContentPane().add(buttonPane, BorderLayout.SOUTH);
 			{
-				okButton = new JButton("Submit");
+				okButton = new JButton("Copy Report");
 				okButton.setFont(defaultFont);
 				okButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent arg0) {
-
-						// 显示一个确认对话框，用户可以选择Yes, No或Cancel
-						int userChoice = JOptionPane.showConfirmDialog(ReflectDialog.this, "<html>Do you accomplish the email for sending to eGPS development team? <ul><li>Yes to send</li><li>No to cancel and close dialog</li><li>CANCEL to continue edit", // 提示信息
-								"Confirmation", // 对话框标题
+						int userChoice = JOptionPane.showConfirmDialog(
+								ReflectDialog.this,
+								"<html>Copy the bug report to the clipboard for submission at https://github.com/EvolGenLab/eGPS_2.0/issues ?<ul><li>Yes to copy and close</li><li>No to close without copying</li><li>Cancel to continue editing</li></ul></html>",
+								"Confirmation",
 								JOptionPane.YES_NO_CANCEL_OPTION);
 
-						// 根据用户的选择执行相应操作
 						if (userChoice == JOptionPane.YES_OPTION) {
-							new Thread(new Runnable() {
-								public void run() {
-									new ReflectDialogContorller().sentEMail(getInforamtionMap());
-								}
-
-							}).start();
+							new ReflectDialogContorller().sentEMail(getInforamtionMap());
 							disposeDialog();
 						} else if (userChoice == JOptionPane.NO_OPTION) {
 							disposeDialog();
-						} else {
-							// cancel do nothing.
 						}
-
 					}
 				});
 				okButton.setActionCommand("OK");

@@ -1,6 +1,10 @@
 package egps2.panels.bugreporter;
 
+import java.awt.Toolkit;
+import java.awt.datatransfer.StringSelection;
 import java.util.Map;
+
+import javax.swing.SwingUtilities;
 
 import egps2.panels.dialog.SwingDialog;
 
@@ -9,11 +13,33 @@ import egps2.panels.dialog.SwingDialog;
  */
 public class ReflectDialogContorller {
 
-	public void sentEMail(Map<String,String> inforMap) {
-		MailUtil.sentEmailWithAnnomusHost(inforMap,"yudalang@ucas.edu.cn");
-		
-		
-		SwingDialog.showInfoMSGDialog("Send successful", "Your message has successfully send to the developers mail, thank you for fead back.");
+	public static final String ISSUES_URL = "https://github.com/EvolGenLab/eGPS_2.0/issues";
+
+	public void sentEMail(Map<String, String> inforMap) {
+		String reportText = formatReport(inforMap);
+		Runnable notifyTask = () -> {
+			Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new StringSelection(reportText), null);
+			SwingDialog.showInfoMSGDialog(
+					"Feedback copied",
+					"Your bug report has been copied to the clipboard.\n"
+							+ "Please submit it at: " + ISSUES_URL
+							+ "\nor email it to: yudalang@ucas.edu.cn ; lihaipeng@sinh.ac.cn");
+		};
+		if (SwingUtilities.isEventDispatchThread()) {
+			notifyTask.run();
+		} else {
+			SwingUtilities.invokeLater(notifyTask);
+		}
+	}
+
+	private static String formatReport(Map<String, String> inforMap) {
+		StringBuilder sb = new StringBuilder();
+		if (inforMap != null) {
+			for (Map.Entry<String, String> entry : inforMap.entrySet()) {
+				sb.append(entry.getKey()).append(": ").append(entry.getValue()).append('\n');
+			}
+		}
+		return sb.toString();
 	}
 
 }
