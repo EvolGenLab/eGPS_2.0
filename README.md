@@ -4,7 +4,7 @@
 
 This repository collects the core framework, bundled functional modules, and build resources of the eGPS 2 (eGPS v2) platform. It is used to maintain and assemble the desktop release package. eGPS (*The evolutionary Genotype Phenotype System Biology*) is a modular desktop platform for bioinformatics analysis and visualization.
 
-For end users, we recommend downloading a packaged release from [eGPS v2 Releases](https://github.com/yudalang3/eGPS_v2/releases). After extracting the archive, launch the application with the included launcher; knowledge of the internal modules and manual build process is not required.
+For end users, we recommend downloading a packaged release from [eGPS v2 Releases](https://github.com/EvolGenLab/eGPS_2.0/releases/latest). After extracting the archive, launch the application with the included launcher; knowledge of the internal modules and manual build process is not required.
 
 This is the main framework of a multi-module software system. Built around this framework, we have restructured the primary architecture of eGPS 1 and are working toward a plugin-based, multi-module application.
 

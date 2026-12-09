@@ -5,7 +5,7 @@
 
 如果你是不熟悉命令行的普通用户，你不需要了解内部模块结构，也不需要使用命令行：只要下载打包好的发布版本，解压后双击启动即可。
 
-请前往 [Releases 页面](https://github.com/yudalang3/eGPS_v2/releases)下载发布版本。
+请前往 [Releases 页面](https://github.com/EvolGenLab/eGPS_2.0/releases/latest)下载发布版本。
 
 
 ## eGPS2 是什么？

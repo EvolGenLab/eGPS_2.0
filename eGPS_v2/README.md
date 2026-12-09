@@ -5,7 +5,7 @@ This folder is the **final release workspace** for the eGPS2 software platform.
 
 If you are an end user and not familiar with the terminal, you do **not** need to learn the internal modules or use the command line: just download the packaged release, unzip it, and double-click the launcher.
 
-Go to [Releases](https://github.com/yudalang3/eGPS_v2/releases) to download.
+Go to [Releases](https://github.com/EvolGenLab/eGPS_2.0/releases/latest) to download.
 
 
 ## What is eGPS2?

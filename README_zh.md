@@ -4,7 +4,7 @@
 
 本仓库汇集 eGPS 2（eGPS v2）平台的核心框架、内置功能模块及其构建资源，用于维护和组装桌面版发布包。eGPS（*The evolutionary Genotype Phenotype System Biology*）是面向生物信息学分析与可视化的模块化桌面软件平台。
 
-对于普通使用者，建议直接从 [eGPS v2 Releases](https://github.com/yudalang3/eGPS_v2/releases) 下载已打包的发行版本；解压后即可通过启动器运行，无需了解本仓库的内部模块或手动构建过程。
+对于普通使用者，建议直接从 [eGPS v2 Releases](https://github.com/EvolGenLab/eGPS_2.0/releases/latest) 下载已打包的发行版本；解压后即可通过启动器运行，无需了解本仓库的内部模块或手动构建过程。
 
 这是一个多模块软件的主体框架。围绕这一框架，我们重构了 eGPS 1 的主要架构，致力于将其打造为插件化的多模块软件。
 
