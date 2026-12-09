@@ -15,6 +15,10 @@ The eGPS 2 core consists of the following two modules:
 - `egps-base`: base utilities and shared infrastructure.
 - `egps-shell`: the desktop GUI shell responsible for hosting and managing functional modules.
 
+![egps-shell Screenshot](egps-shell/snapshot/ScreenShot_2025-12-13_171628_725.png)
+
+`egps-shell` is a fully open-source software product that provides the GUI shell framework for hosting eGPS desktop modules. Reference documentation and development tutorials are available in `docs/` and `manuals/`.
+
 The following built-in modules are included in the release package:
 
 | Module | Description | Build artifact |

@@ -15,6 +15,10 @@ eGPS 2 的核心由以下两个模块构成：
 - `egps-base`：基础工具库与通用基础设施。
 - `egps-shell`：桌面图形界面主框架，负责承载和管理功能模块。
 
+![egps-shell 界面截图](egps-shell/snapshot/ScreenShot_2025-12-13_171628_725.png)
+
+`egps-shell` 是完全开源的软件产品，提供承载 eGPS 桌面功能模块的 GUI 主框架。参考文档与开发教程分别位于 `docs/` 与 `manuals/`。
+
 发行包中包含的内置模块如下：
 
 | 模块 | 说明 | 构建产物 |
