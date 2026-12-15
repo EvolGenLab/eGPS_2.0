@@ -8,6 +8,25 @@
 
 这是一个多模块软件的主体框架。围绕这一框架，我们重构了 eGPS 1 的主要架构，致力于将其打造为插件化的多模块软件。
 
+
+## eGPS2 是什么？
+
+**eGPS（The evolutionary Genotype Phenotype System Biology）** 是一个模块化的生物信息学软件平台。
+
+本仓库/目录将 eGPS2 的核心框架与多个应用/工具模块进行汇总，用于发布一个对非技术用户更友好的 **最终可用软件包**。
+
+我们已经于2019年发表了 eGPS  v1版本，具体见 http://www.egps-software.net/
+
+## 给不熟悉命令行的用户（推荐）
+
+- 从项目的 Release 页面下载最新的打包版本。
+- 解压到任意目录。
+- 双击发布包内的启动程序启动 eGPS2。
+
+说明：
+
+- 部分发布包自带 Java 运行环境。如果选择不含 Java 运行环境的 no-JRE 版本，需要自行安装符合该发布版本要求的 Java 运行环境。
+
 ## 项目组成
 
 eGPS 2 的核心由以下两个模块构成：
@@ -35,18 +54,30 @@ eGPS 2 的核心由以下两个模块构成：
 | `egps-pathway.evol.browser` | Pathway Evolution Browser；亦可作为应用模块开发示例 | `egps-pathway.browser-0.0.1.jar` |
 | `egps-mutationPre` | 基因组突变展示模块，依赖 `egps-pathway.evol.browser` | `egps-mutationPre-0.0.1.jar` |
 
-模块依赖关系如下：
+它们的依赖关系如下（**虚线框内即 eGPS v2 发布包自带的内容**；实线箭头由基础模块指向依赖它的上层模块）：
 
 ```mermaid
 graph TD
-  base[egps-base] --> shell[egps-shell]
-  shell --> seq[egps-SeqTools]
-  shell --> sankyvenn[egps-sanky-venn]
-  shell --> heatmap[egps-heatmap]
-  shell --> chord[egps-chorddiagram]
-  shell --> pathway[egps-pathway.evol.browser]
-  pathway --> mutation[egps-mutationPre]
+  subgraph bundle["eGPS v2（发布包自带）"]
+    base[egps-base] --> shell["egps-shell（GUI主框架）"]
+    shell --> seq[egps-SeqTools]
+    shell --> sankyvenn[egps-sanky-venn]
+    shell --> heat[egps-heatmap]
+    shell --> chord[egps-chorddiagram]
+  end
+  shell -.->|独立插件| pe[egps-pathway.evol.browser]
+  pe -.->|独立插件| mut[egps-mutationPre]
+  style bundle fill:#f8f8f8,stroke:#999,stroke-dasharray:6 4
 ```
+
+此外还有两个**独立插件**——它们**不属于** eGPS v2 发布包，可作为可选扩展另行安装（图中位于虚线框外，以虚线箭头表示）：
+
+- `egps-pathway.evol.browser`：应用模块（Pathway Evolution Browser），其他应用模块的模板
+- `egps-mutationPre`：基因组突变展示（依赖于 egps-pathway.evol.browser）
+
+当然您也可以在 `egps-pathway.evol.browser` 这些上层的模块基础上进行项目开发，因为eGPS2的所有功能模块都是开源的。
+
+这里展示在此处，是作为一个示例，表示eGPS有作为框架的能力。
 
 `egps-wechat_publish` 用于维护微信公众号发布内容，不参与软件运行时的模块依赖。
 
@@ -130,6 +161,14 @@ Module Gallery 可以检测到这些内置模块。
 - 调用已安装的 R、Python 或其他外部程序，并由脚本完成集成。
 
 其中详细介绍了不同层级模块或插件的具体开发方式。我们还提供了一些适用于当前大语言模型 AI Agent 的 skills。
+
+
+
+各项目源码均开放，可在相应的 GitHub 仓库中查看，相关入口见下方文档链接。
+
+你可以将项目导入 IntelliJ IDEA、Eclipse 或 VS Code；我们默认使用 IntelliJ IDEA 开发。免安装发布包中已提供 `egps-shell` 对应的 JAR 文件，开发时请按项目说明添加编译依赖。
+
+
 
 ### 最重要的问题
 

@@ -8,6 +8,24 @@ For end users, we recommend downloading a packaged release from [eGPS v2 Release
 
 This is the main framework of a multi-module software system. Built around this framework, we have restructured the primary architecture of eGPS 1 and are working toward a plugin-based, multi-module application.
 
+## What is eGPS2?
+
+**eGPS (The evolutionary Genotype Phenotype System Biology)** is a modular bioinformatics software platform.
+
+This repository/directory brings together the eGPS2 core framework and a number of application/tool modules in order to release a **final usable software package** that is friendlier to non-technical users.
+
+We published eGPS v1 in 2019; see http://www.egps-software.net/ for details.
+
+## For users unfamiliar with the command line (recommended)
+
+- Download the latest packaged version from the project's Release page.
+- Extract it to any directory.
+- Double-click the launcher included in the package to start eGPS2.
+
+Notes:
+
+- Some release packages bundle a Java runtime. If you choose a no-JRE package that does not include a Java runtime, you need to install a Java runtime that matches the requirements of that release.
+
 ## Project components
 
 The eGPS 2 core consists of the following two modules:
@@ -35,18 +53,30 @@ The repository also contains two independently installable example extensions. T
 | `egps-pathway.evol.browser` | Pathway Evolution Browser; also serves as an application-module development example | `egps-pathway.browser-0.0.1.jar` |
 | `egps-mutationPre` | Genomic mutation presentation module; depends on `egps-pathway.evol.browser` | `egps-mutationPre-0.0.1.jar` |
 
-The module dependencies are shown below:
+The module dependencies are shown below (**the dashed box contains exactly what the eGPS v2 release package ships**; solid arrows point from a base module to the higher-level modules that depend on it):
 
 ```mermaid
 graph TD
-  base[egps-base] --> shell[egps-shell]
-  shell --> seq[egps-SeqTools]
-  shell --> sankyvenn[egps-sanky-venn]
-  shell --> heatmap[egps-heatmap]
-  shell --> chord[egps-chorddiagram]
-  shell --> pathway[egps-pathway.evol.browser]
-  pathway --> mutation[egps-mutationPre]
+  subgraph bundle["eGPS v2 (bundled with the release package)"]
+    base[egps-base] --> shell["egps-shell (GUI shell)"]
+    shell --> seq[egps-SeqTools]
+    shell --> sankyvenn[egps-sanky-venn]
+    shell --> heat[egps-heatmap]
+    shell --> chord[egps-chorddiagram]
+  end
+  shell -.->|standalone plugin| pe[egps-pathway.evol.browser]
+  pe -.->|standalone plugin| mut[egps-mutationPre]
+  style bundle fill:#f8f8f8,stroke:#999,stroke-dasharray:6 4
 ```
+
+There are also two **standalone plugins** — they are **not** part of the eGPS v2 release package and can be installed separately as optional extensions (they sit outside the dashed box in the figure and are connected by dashed arrows):
+
+- `egps-pathway.evol.browser`: application module (Pathway Evolution Browser), the template for other application modules
+- `egps-mutationPre`: genomic mutation presentation (depends on egps-pathway.evol.browser)
+
+You can of course also develop projects on top of higher-level modules such as `egps-pathway.evol.browser`, because all eGPS2 functional modules are open source.
+
+They are presented here as an example showing that eGPS has the capability to serve as a framework.
 
 `egps-wechat_publish` is used to maintain WeChat public-account content and is not part of the runtime module dependency graph.
 
@@ -118,6 +148,10 @@ See the development guidance in [egps-module-dev-evo](egps-module-dev-evo) for p
 - Invoke installed R, Python, or other external programs and integrate them through scripts.
 
 This directory provides detailed guidance on the specific procedures for developing modules or plugins at different levels. It also includes skills for current large-language-model AI agents.
+
+The source code of every project is open and can be viewed in the corresponding GitHub repository; entry points are linked in the documentation section below.
+
+You can import the projects into IntelliJ IDEA, Eclipse, or VS Code; we use IntelliJ IDEA by default. The portable release package already provides the JAR file for `egps-shell`; when developing, add the compile dependencies as described in the project instructions.
 
 ### The most important question
 
