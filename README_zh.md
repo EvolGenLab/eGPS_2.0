@@ -182,9 +182,9 @@ Module Gallery 可以检测到这些内置模块。
 
 ## 相关文档
 
-- [eGPS v2 发行包说明](eGPS_v2/README.md)
-- [eGPS 平台参考文档](https://github.com/yudalang3/egps-shell/blob/main/docs/README_TableOfContents.md)
-- [模块与插件开发教程](https://github.com/yudalang3/egps-shell/blob/main/manuals/module_plugin_course/README.md)
+- [eGPS 平台参考文档](https://github.com/EvolGenLab/eGPS_2.0/tree/main/egps-shell/docs/README_TableOfContents.md)
+- [模块与插件开发教程](https://github.com/EvolGenLab/eGPS_2.0/tree/main/egps-shell/manuals/module_plugin_course/README.md)
+- [模块与插件开发沉浸式教学](https://github.com/yudalang3/egps-module-dev-evo)
 - [eGPS v2 中文用户手册（语雀）](https://www.yuque.com/yudalang3/egpsdoc)
 
 ## 许可证
