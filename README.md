@@ -165,11 +165,12 @@ However, when external software is used—for example, R or Python packages—it
 
 ## Related documentation
 
-- [eGPS v2 release-package overview](eGPS_v2/README.md)
-- [eGPS platform reference documentation](https://github.com/yudalang3/egps-shell/blob/main/docs/README_TableOfContents.md)
-- [Module and plugin development tutorials](https://github.com/yudalang3/egps-shell/blob/main/manuals/module_plugin_course/README.md)
+- [eGPS v2 release packages](https://github.com/EvolGenLab/eGPS_2.0/releases)
+- [eGPS platform reference documentation](https://github.com/EvolGenLab/eGPS_2.0/blob/main/egps-shell/docs/README_TableOfContents.md)
+- [Module and plugin development tutorials](https://github.com/EvolGenLab/eGPS_2.0/blob/main/egps-shell/manuals/module_plugin_course/README.md)
+- [Immersive module and plugin development tutorial](https://github.com/EvolGenLab/eGPS_2.0/tree/main/egps-module-dev-evo)
 - [eGPS v2 Chinese user manual (Yuque)](https://www.yuque.com/yudalang3/egpsdoc)
 
 ## License
 
-See [eGPS_v2/LICENSE](eGPS_v2/LICENSE) and the `LICENSE` files in the relevant module directories.
+See [LICENSE](LICENSE) and the `LICENSE` files in the relevant module directories.

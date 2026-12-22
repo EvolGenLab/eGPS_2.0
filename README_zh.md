@@ -15,7 +15,7 @@
 
 本仓库/目录将 eGPS2 的核心框架与多个应用/工具模块进行汇总，用于发布一个对非技术用户更友好的 **最终可用软件包**。
 
-我们已经于2019年发表了 eGPS  v1版本，具体见 http://www.egps-software.net/
+我们已经于2019年发表了 eGPS v1 版本，具体见 http://www.egps-software.net/
 
 ## 给不熟悉命令行的用户（推荐）
 
@@ -182,11 +182,12 @@ Module Gallery 可以检测到这些内置模块。
 
 ## 相关文档
 
-- [eGPS 平台参考文档](https://github.com/EvolGenLab/eGPS_2.0/tree/main/egps-shell/docs/README_TableOfContents.md)
-- [模块与插件开发教程](https://github.com/EvolGenLab/eGPS_2.0/tree/main/egps-shell/manuals/module_plugin_course/README.md)
-- [模块与插件开发沉浸式教学](https://github.com/yudalang3/egps-module-dev-evo)
+- [eGPS v2 发行包下载](https://github.com/EvolGenLab/eGPS_2.0/releases)
+- [eGPS 平台参考文档](https://github.com/EvolGenLab/eGPS_2.0/blob/main/egps-shell/docs/README_TableOfContents.md)
+- [模块与插件开发教程](https://github.com/EvolGenLab/eGPS_2.0/blob/main/egps-shell/manuals/module_plugin_course/README.md)
+- [模块与插件开发沉浸式教学](https://github.com/EvolGenLab/eGPS_2.0/tree/main/egps-module-dev-evo)
 - [eGPS v2 中文用户手册（语雀）](https://www.yuque.com/yudalang3/egpsdoc)
 
 ## 许可证
 
-请参阅 [eGPS_v2/LICENSE](eGPS_v2/LICENSE) 及相关模块目录中的 `LICENSE` 文件。
+请参阅 [LICENSE](LICENSE) 及相关模块目录中的 `LICENSE` 文件。

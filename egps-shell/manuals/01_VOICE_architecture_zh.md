@@ -157,7 +157,7 @@ VOICE 提供 3 个基类，对应 3 种使用场景：
 
 建议直接阅读这些真实的 VOICE 模块实现：
 
-更多示例可参考： https://github.com/yudalang3/egps-shell/tree/main/module_dev_references/voice/demo
+更多示例可参考： https://github.com/EvolGenLab/eGPS_2.0/tree/main/egps-shell/module_dev_references/voice/demo
 
 1. **便捷工具示例**（`demo.handytools`）
     - 复杂的多分组参数

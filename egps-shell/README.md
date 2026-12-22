@@ -2,11 +2,11 @@
 
 [English](README.md) | [中文](README_zh.md)
 
-![egps-shell Screenshot](https://github.com/yudalang3/egps-shell/blob/main/snapshot/ScreenShot_2025-12-13_171628_725.png?raw=true)
+![egps-shell Screenshot](snapshot/ScreenShot_2025-12-13_171628_725.png)
 
 `egps-shell` is a fully open-source software product that provides the GUI shell framework for hosting eGPS desktop modules. This repository contains its main framework source code under the Apache License 2.0; see [LICENSE](LICENSE). Reference documentation and development tutorials are available in `docs/` and `manuals/`.
 
-If you need a bundled distribution that includes `egps-base`, `egps-shell`, and `egps-pathway.evol.browser`, visit: https://github.com/yudalang3/egps-pathway.evol.browser
+If you need a bundled distribution that includes `egps-base`, `egps-shell`, and `egps-pathway.evol.browser`, visit: https://github.com/EvolGenLab/eGPS_2.0/tree/main/egps-pathway.evol.browser
 
 ## Overview
 

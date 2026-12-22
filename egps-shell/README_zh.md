@@ -2,11 +2,11 @@
 
 [English](README.md) | [中文](README_zh.md)
 
-![egps-shell 截图](https://github.com/yudalang3/egps-shell/blob/main/snapshot/ScreenShot_2025-12-13_171628_725.png?raw=true)
+![egps-shell 截图](snapshot/ScreenShot_2025-12-13_171628_725.png)
 
 `egps-shell` 是一个完全开源的软件产品，为 eGPS 提供承载桌面模块的 GUI 壳框架。本仓库包含其主框架源代码，采用 Apache License 2.0 开源许可证，详见 [LICENSE](LICENSE)。参考文档和开发教程位于 `docs/` 和 `manuals/`。
 
-如果你需要一个包含 `egps-base`、`egps-shell` 和 `egps-pathway.evol.browser` 的打包版本，请访问：https://github.com/yudalang3/egps-pathway.evol.browser
+如果你需要一个包含 `egps-base`、`egps-shell` 和 `egps-pathway.evol.browser` 的打包版本，请访问：https://github.com/EvolGenLab/eGPS_2.0/tree/main/egps-pathway.evol.browser
 
 ## 概述
 
