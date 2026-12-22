@@ -70,7 +70,7 @@ flowchart TD
 4. **Config-directory detection and first launch handling**:
    - if a `config/` directory exists in the working directory, the current implementation treats it as a shipped seed-config source
    - on first launch, `AutoConfigThePropertiesAction` migrates that `config/` directory into `~/.egps2/config` (`EGPSProperties.PROPERTIES_DIR`) and creates required subdirectories such as `jsonData`
-   - if the user config directory already exists, the program asks whether it should be overwritten
+   - if the user config directory already exists, the program shows both the `~/.egps2/config` and local `config/` paths and asks how to proceed: **Keep Existing (Recommended)** (default) leaves `~/.egps2/config` unchanged and removes the local seed `config/` folder so the prompt does not reappear; **Reset Config** overwrites `~/.egps2/config` with the bundled `config/`; closing the dialog cancels startup without modifying either directory
    - if there is no `config/` directory in the working directory, then `~/.egps2/config` must already exist or the program exits with a missing-config prompt
    - as a result, `config/` acts as an installation-time seed, while `~/.egps2/config` is the long-term runtime config directory
 5. **Font registration**: loads and registers `CustomizeFontEnum.COUSINEREGULARFONTFAMILY`.

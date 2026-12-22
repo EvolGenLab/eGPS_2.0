@@ -70,7 +70,7 @@ flowchart TD
 4. **配置目录探测与首次启动**：
    - 如果工作目录中存在 `config/`，当前实现会把它视为分发包附带的初始配置来源。
    - 首次启动时，`AutoConfigThePropertiesAction` 会将这份 `config/` 迁移到用户目录 `~/.egps2/config`（`EGPSProperties.PROPERTIES_DIR`），并创建 `jsonData` 等所需子目录。
-   - 如果用户目录中已经存在配置，程序会弹窗询问是否覆盖；如果选择不覆盖，则继续使用用户目录下已有配置。
+   - 如果用户目录中已经存在配置，程序会弹窗显示 `~/.egps2/config` 与当前目录 `config/` 路径，默认推荐选择 **Keep Existing (Recommended)**（保留 `~/.egps2/config` 原有配置不变，同时移除当前目录的临时 `config/` 模板以避免下次重复询问）；也可选择 **Reset Config** 用安装包自带配置覆盖 `~/.egps2/config`；如果直接关闭弹窗，则会取消本次启动且不改动任何目录。
    - 如果工作目录中没有 `config/`，则程序要求 `~/.egps2/config` 已存在；否则会提示配置缺失并退出。
    - 因此，`config/` 更像首次安装时的“种子配置”，而真正长期生效的运行时配置目录是 `~/.egps2/config`。
 5. **字体注册**：通过 `CustomizeFontEnum.COUSINEREGULARFONTFAMILY` 读取并注册字体，保证 Swing 组件可用。

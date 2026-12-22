@@ -9,6 +9,7 @@ import java.io.File;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Locale;
 
+import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import javax.swing.ToolTipManager;
 import javax.swing.UIManager;
@@ -71,13 +72,27 @@ public class Launcher {
 
 		if (UnifiedAccessPoint.isLaunchFirstTime) {
 			AutoConfigThePropertiesAction autoConfigThePropertiesAction = new AutoConfigThePropertiesAction(file);
-			autoConfigThePropertiesAction.run();
+			try {
+				autoConfigThePropertiesAction.run();
+			} catch (RuntimeException e) {
+				logger.error("Failed to initialize configuration directory.", e);
+				JOptionPane.showMessageDialog(null,
+						"Failed to initialize configuration directory:\n" + EGPSProperties.PROPERTIES_DIR
+								+ "\n\nReason: " + e.getMessage(),
+						"Configuration Initialization Error",
+						JOptionPane.ERROR_MESSAGE);
+				return;
+			}
+			if (autoConfigThePropertiesAction.isLaunchCancelled()) {
+				logger.info("Startup cancelled by user at configuration confirmation dialog.");
+				return;
+			}
 		} else {
 			// not first time launch
             // 默认路径和这个软件当前所在目录的路径都没有配置文件，就说明这个软件是别人处理过的。
 			if (!new File(EGPSProperties.PROPERTIES_DIR).exists()) {
 				SwingDialog.showErrorMSGDialog(null, "Missing Config File",
-						"The conifg file in user.home is not exists, may cause by error.\nPlease re-install the software.");
+						"The config directory in user.home does not exist, which may be caused by an incomplete installation or accidental deletion.\nPlease re-install the software.");
 				return;
 			}
 
